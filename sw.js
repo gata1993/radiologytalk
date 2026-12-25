@@ -1,4 +1,4 @@
-const CACHE_NAME = 'radiology-talk-v0-5-3';
+const CACHE_NAME = 'radiology-talk-v0-6-1';
 const APP_FILES = [
   './',
   './index.html',
@@ -14,7 +14,9 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+    caches.keys().then(keys => Promise.all(
+      keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
+    ))
   );
   self.clients.claim();
 });
@@ -24,7 +26,6 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // App shell: prefer the network so updates are picked up; use cache if offline.
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then(response => {
       const copy = response.clone();
