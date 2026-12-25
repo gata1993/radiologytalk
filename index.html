@@ -10,153 +10,1134 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Radiology Talk 0.5.3 — Tự động dịch trong khi ghi âm</title>
+
+<title>Radiology Talk 0.6 — Giao tiếp y khoa đa ngôn ngữ</title>
+
 <style>
-:root{--navy:#163653;--blue:#24628c;--blue2:#eaf3f9;--ink:#172b3b;--muted:#647687;--line:#dce5eb;--bg:#f3f6f8;--white:#fff;--green:#17734d;--greenbg:#eaf6ef;--amber:#87500b;--amberbg:#fff4df;--red:#9a3d35;--shadow:0 12px 34px rgba(20,51,76,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1160px;margin:0 auto;padding:22px 20px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{height:48px;width:48px;border-radius:15px;background:var(--navy);color:white;display:grid;place-items:center;font-size:23px;box-shadow:var(--shadow)}h1{font-size:22px;margin:0;color:var(--navy);letter-spacing:-.3px}.subtitle{color:var(--muted);font-size:13px;margin-top:2px}.version{border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted);padding:7px 11px;font-size:12px}.notice{background:var(--amberbg);border:1px solid #f1dcae;color:#704510;border-radius:13px;padding:12px 14px;font-size:13px;margin-bottom:16px}.notice strong{display:block;margin-bottom:3px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:16px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:16px;color:var(--navy);margin:0 0 13px}.field-label{font-size:12px;font-weight:700;color:#53697a;display:block;margin-bottom:6px}.select,.textarea{width:100%;border:1px solid #ccd9e2;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,98,140,.12)}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.lang{margin-bottom:14px}.segmented{display:flex;background:#edf2f6;padding:4px;border-radius:12px;margin:10px 0 15px}.segmented button{border:0;background:transparent;padding:10px 8px;border-radius:9px;flex:1;color:#566b7b;font-weight:650;font-size:13px}.segmented button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,45,68,.10)}.textarea{min-height:110px;resize:vertical;font-size:15px;line-height:1.55}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:650;font-size:13px;min-height:42px}.btn:hover{filter:brightness(.97)}.btn.secondary{background:#eaf1f6;color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.result{border:1px solid #d6e4ed;border-radius:13px;background:#f7fbfd;padding:14px;min-height:130px;margin-top:11px}.result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:8px}.translated{font-size:19px;font-weight:600;color:#153c59;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.backtranslation{font-size:13px;color:#667a8b;border-top:1px solid #e1eaf0;margin-top:10px;padding-top:9px}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.phrase-tools{display:flex;gap:8px;margin-bottom:10px}.phrase-tools>*{flex:1}.phrase-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phrase{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 11px;text-align:left;color:#263f52;font-size:13px;line-height:1.35;min-height:62px}.phrase:hover,.phrase.selected{border-color:#7ba9c8;background:#f0f7fb}.phrase small{display:block;color:#7b8c98;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}.categorybar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;color:#526879}.cat.active{background:var(--navy);border-color:var(--navy);color:#fff}.safety{margin-top:14px;border:1px solid #f0dfbd;background:#fffaf0;border-radius:13px;padding:12px}.safety h3{font-size:13px;margin:0 0 4px;color:#75450e}.safety p{font-size:12px;color:#755d39;margin:0}.answers{display:flex;gap:7px;margin-top:10px}.answers button{flex:1;background:white;border:1px solid #e8d5b2;border-radius:9px;color:#73521f;padding:8px 4px;font-size:12px}.answers button.chosen{background:#f5e7c9;border-color:#ba9146;font-weight:700}.answer-note{font-size:11px;color:#856a3e;margin-top:8px;min-height:16px}.mode-card{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.toggleline{display:flex;align-items:center;gap:8px;font-size:12px;color:#53697a}.toggleline input{accent-color:var(--blue);width:17px;height:17px}.patient-screen{margin-top:12px;border-radius:14px;background:var(--navy);color:#fff;padding:15px;display:none}.patient-screen.show{display:block}.patient-screen .small{font-size:11px;opacity:.7;margin-bottom:5px}.patient-screen .big{font-size:23px;font-weight:700;line-height:1.4}.patient-screen .patient-answer{display:flex;gap:8px;margin-top:13px}.patient-screen .patient-answer button{flex:1;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:9px;color:white;padding:10px 5px}.fineprint{font-size:11px;color:#7b8a95;margin-top:14px}.footer{font-size:11px;color:#82919c;text-align:center;margin-top:20px}.test-results{display:none;margin:14px 0;padding:12px;background:#ecf8ef;border:1px solid #abd7b6;border-radius:12px;color:#185c35;font:12px ui-monospace,monospace;white-space:pre-wrap}.test-results.show{display:block}
-@media(max-width:800px){.app{padding:14px 12px 32px}.layout{grid-template-columns:1fr}.topbar{align-items:flex-start}.card{padding:15px}.phrase-list{grid-template-columns:1fr}.version{font-size:10px}.translated{font-size:18px}}
+:root{
+  --navy:#123a5a;
+  --blue:#176b9b;
+  --blue2:#e8f3fa;
+  --ink:#183246;
+  --muted:#647b8c;
+  --line:#d9e5ec;
+  --bg:#edf3f7;
+  --green:#147a58;
+  --shadow:0 10px 28px rgba(18,58,90,.07);
+}
 
-/* Radiology Talk 0.5.3 — live speech translation and phrase normalization */
-.btn.recording{background:#a63d36!important;color:#fff!important;box-shadow:0 0 0 3px rgba(166,61,54,.13)}
-.btn.recording:hover{filter:brightness(.96)}
-:root{--navy:#123a5a;--blue:#176b9b;--blue2:#e8f3fa;--ink:#183246;--muted:#647b8c;--line:#d9e5ec;--bg:#edf3f7;--green:#147a58;--shadow:0 10px 28px rgba(18,58,90,.07)}
-body{background:linear-gradient(180deg,#eaf2f7 0,#f5f8fa 260px);line-height:1.5}
-.app{max-width:1280px;padding:26px 24px 46px}
-.topbar{padding:8px 2px 18px;margin-bottom:14px;border-bottom:1px solid rgba(160,184,200,.45)}
-.logo{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#174d73,#0f3554);font-size:25px}
-h1{font-size:25px;letter-spacing:-.55px}.subtitle{font-size:13px}
-.version{background:#fff;padding:8px 13px;font-weight:700;color:#315b76}
-.notice{border-radius:14px;padding:13px 16px;box-shadow:0 3px 12px rgba(115,80,20,.04)}
-.layout{grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:20px}
-.card{border-radius:20px;padding:22px;border-color:#e0e9ef;box-shadow:0 8px 28px rgba(18,58,90,.065)}
-.card h2{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:9px}
-.card h2:before{content:"";width:4px;height:19px;border-radius:4px;background:#2b83b5;display:inline-block}
-.field-label{font-size:13px;color:#38566b;margin-bottom:8px}
-.select,.textarea{border-color:#cfdee7;border-radius:13px;padding:13px 14px;font-size:14px}
-.select{min-height:46px}.textarea{min-height:142px;font-size:16px;line-height:1.6;background:#fcfeff}
-.segmented{padding:5px;border-radius:13px;margin:12px 0 18px;background:#edf3f7}
-.segmented button{padding:12px 10px;font-size:13px;border-radius:10px}
-.segmented button.active{color:#14527a;box-shadow:0 2px 9px rgba(17,61,91,.11)}
-.btn{min-height:45px;padding:12px 16px;border-radius:12px;font-size:13px;transition:transform .12s,box-shadow .12s}
-.btn:active{transform:translateY(1px)}.btn:hover{box-shadow:0 4px 12px rgba(20,70,105,.12)}
-.btn.secondary{background:#eaf3f8;color:#174d70}.btn.ghost{border-color:#d6e3eb;color:#345a73}.btn.green{background:#16805b}
-.actions{gap:9px;margin-top:13px}
-.result{border-radius:16px;background:#f4f9fc;border-color:#d7e7f0;padding:17px;min-height:150px;margin-top:16px}
-.result-head{font-size:12px;font-weight:700;letter-spacing:.25px;color:#5c7486}
-.translated{font-size:21px;color:#123e5c;line-height:1.55}
-.backtranslation{font-size:13px;line-height:1.5}
-.status{background:#f4f7f9;border:1px solid #e5edf2;border-radius:10px;padding:9px 11px;min-height:38px;margin-top:12px}
-.phrase-tools{display:grid;grid-template-columns:1fr 1.2fr;margin-bottom:12px}.phrase-tools .select{background-color:#fbfdfe;min-width:0}
-@media(max-width:440px){.phrase-tools{grid-template-columns:1fr}}
-.phrase-list{grid-template-columns:1fr;gap:9px;max-height:610px;overflow:auto;padding:1px 4px 2px 1px}
-.phrase{min-height:0;padding:12px 14px;border-radius:13px;font-size:14px;transition:border-color .12s,background .12s,transform .12s}
-.phrase:hover,.phrase.selected{border-color:#78afd0;background:#f0f8fc;transform:translateY(-1px)}
-.phrase small{font-size:10px;color:#66869a;letter-spacing:.55px;margin-bottom:5px}
-.phrase span{display:block;line-height:1.45}
-.safety{border-radius:14px;padding:14px;background:#fffaf1}
-.mode-card{padding-top:4px}.toggleline{font-size:13px}
-.patient-screen{border-radius:16px;padding:20px;background:linear-gradient(145deg,#123a5a,#1d5b80);box-shadow:0 8px 22px rgba(18,58,90,.15)}
-.patient-screen .small{font-size:12px;letter-spacing:.35px}.patient-screen .big{font-size:27px;line-height:1.5;padding:8px 0}
-.patient-screen .patient-answer button{font-size:14px;padding:12px 8px;border-radius:11px}
-.fineprint{line-height:1.55;padding:10px 12px;background:#f7f9fa;border-radius:10px}
-.footer{margin-top:24px}
-@media(min-width:801px){.card[aria-label="Câu giao tiếp nhanh"]{position:sticky;top:14px}}
-@media(max-width:800px){.app{padding:14px 12px 30px}.layout{grid-template-columns:1fr;gap:13px}.topbar{align-items:center}.card{padding:17px}.phrase-list{max-height:380px}.translated{font-size:19px}.version{max-width:145px;text-align:center;line-height:1.35}}
-@media(max-width:440px){.brand{gap:9px}.logo{width:44px;height:44px;border-radius:14px}h1{font-size:21px}.subtitle{font-size:11px}.version{font-size:9px;padding:6px 8px}.actions .btn{flex:1 1 42%}.segmented button{font-size:11px;padding:10px 5px}.patient-screen .big{font-size:23px}}
+*{box-sizing:border-box}
 
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eaf2f7 0,#f5f8fa 260px);
+  color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;
+}
+
+button,select,textarea{font:inherit}
+button{cursor:pointer}
+
+.app{
+  max-width:1280px;
+  margin:0 auto;
+  padding:26px 24px 46px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:8px 2px 18px;
+  margin-bottom:14px;
+  border-bottom:1px solid rgba(160,184,200,.45);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  width:54px;
+  height:54px;
+  border-radius:17px;
+  background:linear-gradient(145deg,#174d73,#0f3554);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  box-shadow:var(--shadow);
+}
+
+h1{
+  font-size:25px;
+  margin:0;
+  color:var(--navy);
+  letter-spacing:-.55px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:2px;
+}
+
+.version{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:999px;
+  color:#315b76;
+  padding:8px 13px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.notice{
+  background:#fff4df;
+  border:1px solid #f1dcae;
+  color:#704510;
+  border-radius:14px;
+  padding:13px 16px;
+  font-size:13px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px rgba(115,80,20,.04);
+}
+
+.notice strong{
+  display:block;
+  margin-bottom:3px;
+}
+
+.layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);
+  gap:20px;
+  align-items:start;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e0e9ef;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 8px 28px rgba(18,58,90,.065);
+}
+
+.card h2{
+  font-size:18px;
+  color:var(--navy);
+  margin:0 0 16px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.card h2:before{
+  content:"";
+  width:4px;
+  height:19px;
+  border-radius:4px;
+  background:#2b83b5;
+  display:inline-block;
+}
+
+.field-label{
+  font-size:13px;
+  font-weight:700;
+  color:#38566b;
+  display:block;
+  margin-bottom:8px;
+}
+
+.select,.textarea{
+  width:100%;
+  border:1px solid #cfdee7;
+  border-radius:13px;
+  padding:13px 14px;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  font-size:14px;
+}
+
+.select{min-height:46px}
+
+.textarea{
+  min-height:142px;
+  resize:vertical;
+  font-size:16px;
+  line-height:1.6;
+  background:#fcfeff;
+}
+
+.select:focus,.textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(36,98,140,.12);
+}
+
+.lang{margin-bottom:14px}
+
+.segmented{
+  display:flex;
+  background:#edf3f7;
+  padding:5px;
+  border-radius:13px;
+  margin:12px 0 18px;
+}
+
+.segmented button{
+  border:0;
+  background:transparent;
+  padding:12px 10px;
+  border-radius:10px;
+  flex:1;
+  color:#566b7b;
+  font-weight:650;
+  font-size:13px;
+}
+
+.segmented button.active{
+  background:#fff;
+  color:#14527a;
+  box-shadow:0 2px 9px rgba(17,61,91,.11);
+}
+
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:12px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:650;
+  font-size:13px;
+  min-height:45px;
+  transition:transform .12s,box-shadow .12s;
+}
+
+.btn:active{transform:translateY(1px)}
+
+.btn:hover{
+  box-shadow:0 4px 12px rgba(20,70,105,.12);
+}
+
+.btn.secondary{
+  background:#eaf3f8;
+  color:#174d70;
+}
+
+.btn.ghost{
+  background:#fff;
+  color:#345a73;
+  border:1px solid #d6e3eb;
+}
+
+.btn.green{background:#16805b}
+
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.btn.recording{
+  background:#a63d36!important;
+  color:#fff!important;
+  box-shadow:0 0 0 3px rgba(166,61,54,.13);
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:13px;
+}
+
+.result{
+  border:1px solid #d7e7f0;
+  border-radius:16px;
+  background:#f4f9fc;
+  padding:17px;
+  min-height:150px;
+  margin-top:16px;
+}
+
+.result-head{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+  color:#5c7486;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.25px;
+  margin-bottom:8px;
+}
+
+.translated{
+  font-size:21px;
+  font-weight:600;
+  color:#123e5c;
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.backtranslation{
+  font-size:13px;
+  color:#667a8b;
+  border-top:1px solid #e1eaf0;
+  margin-top:10px;
+  padding-top:9px;
+  line-height:1.5;
+}
+
+.status{
+  font-size:12px;
+  color:var(--muted);
+  background:#f4f7f9;
+  border:1px solid #e5edf2;
+  border-radius:10px;
+  padding:9px 11px;
+  min-height:38px;
+  margin-top:12px;
+}
+
+#mic-help{
+  margin-top:6px;
+  background:transparent;
+  border:0;
+  padding:0;
+  min-height:0;
+}
+
+.phrase-tools{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.phrase-tools>*{
+  min-width:0;
+}
+
+.phrase-list{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+  max-height:610px;
+  overflow:auto;
+  padding:1px 4px 2px 1px;
+}
+
+.phrase{
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#fff;
+  padding:12px 14px;
+  text-align:left;
+  color:#263f52;
+  font-size:14px;
+  line-height:1.35;
+  min-height:0;
+  transition:border-color .12s,background .12s,transform .12s;
+}
+
+.phrase:hover,.phrase.selected{
+  border-color:#78afd0;
+  background:#f0f8fc;
+  transform:translateY(-1px);
+}
+
+.phrase small{
+  display:block;
+  color:#66869a;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.55px;
+  margin-bottom:5px;
+}
+
+.phrase span{
+  display:block;
+  line-height:1.45;
+}
+
+.categorybar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:10px;
+}
+
+.cat{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:11px;
+  color:#526879;
+}
+
+.cat.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+
+.safety{
+  margin-top:14px;
+  border:1px solid #f0dfbd;
+  background:#fffaf1;
+  border-radius:14px;
+  padding:14px;
+}
+
+.safety h3{
+  font-size:13px;
+  margin:0 0 4px;
+  color:#75450e;
+}
+
+.safety p{
+  font-size:12px;
+  color:#755d39;
+  margin:0;
+}
+
+.answers{
+  display:flex;
+  gap:7px;
+  margin-top:10px;
+}
+
+.answers button{
+  flex:1;
+  background:white;
+  border:1px solid #e8d5b2;
+  border-radius:9px;
+  color:#73521f;
+  padding:8px 4px;
+  font-size:12px;
+}
+
+.answers button.chosen{
+  background:#f5e7c9;
+  border-color:#ba9146;
+  font-weight:700;
+}
+
+.answer-note{
+  font-size:11px;
+  color:#856a3e;
+  margin-top:8px;
+  min-height:16px;
+}
+
+.mode-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  padding-top:4px;
+}
+
+.toggleline{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  color:#53697a;
+}
+
+.toggleline input{
+  accent-color:var(--blue);
+  width:17px;
+  height:17px;
+}
+
+.patient-screen{
+  margin-top:12px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#123a5a,#1d5b80);
+  color:#fff;
+  padding:20px;
+  display:none;
+  box-shadow:0 8px 22px rgba(18,58,90,.15);
+}
+
+.patient-screen.show{display:block}
+
+.patient-screen .small{
+  font-size:12px;
+  opacity:.8;
+  margin-bottom:5px;
+  letter-spacing:.35px;
+}
+
+.patient-screen .big{
+  font-size:27px;
+  font-weight:700;
+  line-height:1.5;
+  padding:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.patient-screen .patient-answer{
+  display:flex;
+  gap:8px;
+  margin-top:13px;
+}
+
+.patient-screen .patient-answer button{
+  flex:1;
+  border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.1);
+  border-radius:11px;
+  color:white;
+  padding:12px 8px;
+  font-size:14px;
+}
+
+.fineprint{
+  font-size:11px;
+  color:#7b8a95;
+  line-height:1.55;
+  padding:10px 12px;
+  background:#f7f9fa;
+  border-radius:10px;
+  margin-top:14px;
+}
+
+.footer{
+  font-size:11px;
+  color:#82919c;
+  text-align:center;
+  margin-top:24px;
+}
+
+.test-results{
+  display:none;
+  margin:14px 0;
+  padding:12px;
+  background:#ecf8ef;
+  border:1px solid #abd7b6;
+  border-radius:12px;
+  color:#185c35;
+  font:12px ui-monospace,monospace;
+  white-space:pre-wrap;
+}
+
+.test-results.show{display:block}
+
+/* LỊCH SỬ HỘI THOẠI - PHIÊN BẢN 0.6 */
+
+.conversation-card{
+  margin-top:16px;
+  padding:16px;
+  border:1px solid #dce7ee;
+  border-radius:16px;
+  background:#fff;
+}
+
+.conversation-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:12px;
+}
+
+.conversation-heading h3{
+  margin:0;
+  color:var(--navy);
+  font-size:15px;
+}
+
+.conversation-heading .btn{
+  min-height:36px;
+  padding:8px 11px;
+  font-size:12px;
+}
+
+.conversation-history{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.conversation-empty{
+  padding:15px;
+  border:1px dashed #cbdbe5;
+  border-radius:11px;
+  color:#8293a0;
+  text-align:center;
+  font-size:13px;
+}
+
+.conversation-item{
+  padding:13px;
+  border:1px solid #e0e9ef;
+  border-radius:12px;
+  background:#f8fbfd;
+}
+
+.conversation-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+  color:#718697;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.35px;
+}
+
+.conversation-label{
+  margin-bottom:4px;
+  color:#668195;
+  font-size:10px;
+  font-weight:750;
+  text-transform:uppercase;
+}
+
+.conversation-original{
+  margin-bottom:10px;
+  color:#314b5e;
+  font-size:14px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+.conversation-translation{
+  padding-top:9px;
+  border-top:1px solid #e0e9ef;
+  color:#123e5c;
+  font-size:16px;
+  font-weight:650;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+
+@media(min-width:801px){
+  .card[aria-label="Câu giao tiếp nhanh"]{
+    position:sticky;
+    top:14px;
+  }
+}
+
+@media(max-width:800px){
+  .app{padding:14px 12px 30px}
+  .layout{grid-template-columns:1fr;gap:13px}
+  .topbar{align-items:center}
+  .card{padding:17px}
+  .phrase-list{max-height:380px}
+  .translated{font-size:19px}
+  .version{
+    max-width:145px;
+    text-align:center;
+    line-height:1.35;
+  }
+}
+
+@media(max-width:440px){
+  .brand{gap:9px}
+  .logo{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+  }
+  h1{font-size:21px}
+  .subtitle{font-size:11px}
+  .version{
+    font-size:9px;
+    padding:6px 8px;
+  }
+  .actions .btn{flex:1 1 42%}
+  .segmented button{
+    font-size:11px;
+    padding:10px 5px;
+  }
+  .patient-screen .big{font-size:23px}
+  .phrase-tools{grid-template-columns:1fr}
+  .conversation-card{padding:12px}
+  .conversation-item{padding:11px}
+  .conversation-translation{font-size:15px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
+
   <header class="topbar">
-    <div class="brand"><div class="logo" aria-hidden="true">✚</div><div><h1>Radiology Talk</h1><div class="subtitle">Giao tiếp bệnh nhân · Chẩn đoán hình ảnh</div></div></div>
-    <div class="version">BẢN NÂNG CẤP · v0.5.3</div>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">✚</div>
+      <div>
+        <h1>Radiology Talk</h1>
+        <div class="subtitle">Giao tiếp bệnh nhân · Chẩn đoán hình ảnh</div>
+      </div>
+    </div>
+    <div class="version">PHIÊN BẢN 0.6</div>
   </header>
-  <div class="notice"><strong>⚠ Bản thử nghiệm — không dùng thay thế phiên dịch y khoa</strong>Bản dịch trong thư viện là nội dung mẫu, chưa được phiên dịch viên y khoa/người bản ngữ thẩm định. Không dùng làm căn cứ duy nhất cho sàng lọc MRI, dị ứng thuốc cản quang, đồng thuận hoặc quyết định chuyên môn.</div>
+
+  <div class="notice">
+    <strong>⚠ Bản thử nghiệm — không dùng thay thế phiên dịch y khoa</strong>
+    Bản dịch trong thư viện là nội dung mẫu, chưa được phiên dịch viên y khoa/người bản ngữ thẩm định. Không dùng làm căn cứ duy nhất cho sàng lọc MRI, dị ứng thuốc cản quang, đồng thuận hoặc quyết định chuyên môn.
+  </div>
+
   <div id="test-results" class="test-results" aria-live="polite"></div>
+
   <main class="layout">
+
     <section class="card" aria-label="Công cụ dịch">
+
       <h2>Trao đổi với bệnh nhân</h2>
-      <div class="lang"><label class="field-label" for="language">Ngôn ngữ bệnh nhân</label><select id="language" class="select">
-        <option value="en">English · Tiếng Anh</option><option value="de">Deutsch · Tiếng Đức</option><option value="ru">Русский · Tiếng Nga</option><option value="zh">中文 · Tiếng Trung</option><option value="ja">日本語 · Tiếng Nhật</option><option value="fr">Français · Tiếng Pháp</option><option value="es">Español · Tiếng Tây Ban Nha</option><option value="ko">한국어 · Tiếng Hàn</option>
-      </select></div>
-      <div class="segmented" role="group" aria-label="Chiều dịch"><button id="staff-mode" class="active" type="button">Nhân viên → Bệnh nhân</button><button id="patient-mode" type="button">Bệnh nhân → Nhân viên</button></div>
+
+      <div class="lang">
+        <label class="field-label" for="language">Ngôn ngữ bệnh nhân</label>
+        <select id="language" class="select">
+          <option value="en">English · Tiếng Anh</option>
+          <option value="de">Deutsch · Tiếng Đức</option>
+          <option value="ru">Русский · Tiếng Nga</option>
+          <option value="zh">中文 · Tiếng Trung</option>
+          <option value="ja">日本語 · Tiếng Nhật</option>
+          <option value="fr">Français · Tiếng Pháp</option>
+          <option value="es">Español · Tiếng Tây Ban Nha</option>
+          <option value="ko">한국어 · Tiếng Hàn</option>
+        </select>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Chiều dịch">
+        <button id="staff-mode" class="active" type="button">Nhân viên → Bệnh nhân</button>
+        <button id="patient-mode" type="button">Bệnh nhân → Nhân viên</button>
+      </div>
+
       <label class="field-label" id="input-label" for="source-text">Nội dung tiếng Việt</label>
-      <textarea id="source-text" class="textarea" placeholder="Nhập câu cần trao đổi với bệnh nhân..." spellcheck="false"></textarea>
+
+      <textarea
+        id="source-text"
+        class="textarea"
+        placeholder="Nhập câu cần trao đổi với bệnh nhân..."
+        spellcheck="false"
+      ></textarea>
+
       <div class="actions">
         <button id="translate-btn" class="btn" type="button">Dịch nội dung</button>
         <button id="mic-btn" class="btn secondary" type="button" aria-pressed="false">🎙 Bắt đầu nói</button>
         <button id="clear-btn" class="btn ghost" type="button">Xóa</button>
       </div>
-      <div id="mic-help" class="status" style="margin-top:6px;background:transparent;border:0;padding:0;min-height:0">Bản dịch sẽ tự cập nhật sau mỗi cụm câu được nhận dạng. Nhấn “Kết thúc ghi âm” khi bạn nói xong.</div>
+
+      <div id="mic-help" class="status">
+        Bản dịch sẽ tự cập nhật sau mỗi cụm câu được nhận dạng. Nhấn “Kết thúc ghi âm” khi bạn nói xong.
+      </div>
+
       <div class="result" aria-live="polite">
-        <div class="result-head"><span id="result-label">BẢN DỊCH · ENGLISH</span><span id="result-state">Chưa có nội dung</span></div>
+        <div class="result-head">
+          <span id="result-label">BẢN DỊCH · ENGLISH</span>
+          <span id="result-state">Chưa có nội dung</span>
+        </div>
         <div id="translated-text" class="translated">Bản dịch sẽ hiển thị tại đây.</div>
         <div id="backtranslation" class="backtranslation" hidden></div>
       </div>
+
       <div class="actions">
         <button id="speak-btn" class="btn green" type="button" disabled>🔊 Đọc bản dịch</button>
         <button id="copy-btn" class="btn secondary" type="button" disabled>Copy bản dịch</button>
         <button id="patient-view-btn" class="btn ghost" type="button">Màn hình bệnh nhân</button>
       </div>
-      <div id="status" class="status" aria-live="polite">Sẵn sàng. Chọn ngôn ngữ và nhập câu hoặc chọn câu mẫu.</div>
-      <div id="patient-screen" class="patient-screen"><div class="small">NỘI DUNG HIỂN THỊ CHO BỆNH NHÂN</div><div id="patient-big" class="big">Bản dịch sẽ xuất hiện ở đây.</div><div class="patient-answer"><button type="button" data-answer="yes">Có / Yes</button><button type="button" data-answer="no">Không / No</button><button type="button" data-answer="unsure">Không chắc</button></div><div class="small" style="margin-top:8px">Các lựa chọn chỉ là câu trả lời trong phiên mô phỏng, không tự xác nhận an toàn.</div></div>
-      <div class="fineprint">Dịch câu tự do cần kết nối Internet tới dịch vụ dịch bên ngoài; có thể bị giới hạn lượt hoặc không khả dụng. Không nhập thông tin định danh bệnh nhân. Bản dịch máy y khoa phải được nhân viên xác minh trước khi sử dụng.</div>
+
+      <div id="status" class="status" aria-live="polite">
+        Sẵn sàng. Chọn ngôn ngữ và nhập câu hoặc chọn câu mẫu.
+      </div>
+
+      <!-- LỊCH SỬ HỘI THOẠI -->
+      <section class="conversation-card" aria-label="Lịch sử hội thoại">
+        <div class="conversation-heading">
+          <h3>Lịch sử hội thoại</h3>
+          <button id="clear-history-btn" class="btn ghost" type="button">Xóa lịch sử</button>
+        </div>
+
+        <div id="conversation-history" class="conversation-history" aria-live="polite">
+          <div class="conversation-empty">Các lượt trao đổi sẽ xuất hiện tại đây.</div>
+        </div>
+      </section>
+
+      <div id="patient-screen" class="patient-screen">
+        <div class="small">NỘI DUNG HIỂN THỊ CHO BỆNH NHÂN</div>
+        <div id="patient-big" class="big">Bản dịch sẽ xuất hiện ở đây.</div>
+        <div class="patient-answer">
+          <button type="button" data-answer="yes">Có / Yes</button>
+          <button type="button" data-answer="no">Không / No</button>
+          <button type="button" data-answer="unsure">Không chắc</button>
+        </div>
+        <div class="small" style="margin-top:8px">
+          Các lựa chọn chỉ là câu trả lời trong phiên mô phỏng, không tự xác nhận an toàn.
+        </div>
+      </div>
+
+      <div class="fineprint">
+        Dịch câu tự do cần kết nối Internet tới dịch vụ dịch bên ngoài; có thể bị giới hạn lượt hoặc không khả dụng. Không nhập thông tin định danh bệnh nhân. Bản dịch máy y khoa phải được nhân viên xác minh trước khi sử dụng.
+      </div>
+
     </section>
+
     <section class="card" aria-label="Câu giao tiếp nhanh">
+
       <h2>Câu giao tiếp nhanh CT / MRI</h2>
-      <div class="phrase-tools"><select id="category" class="select" aria-label="Nhóm câu"><option value="all">Tất cả nhóm câu</option><option value="mri">Sàng lọc MRI</option><option value="ct">CT & thuốc cản quang</option><option value="scan">Trong lúc chụp</option><option value="after">Sau khi chụp</option></select><input id="phrase-search" class="select" type="search" placeholder="Tìm câu giao tiếp..." aria-label="Tìm câu giao tiếp"></div>
+
+      <div class="phrase-tools">
+        <select id="category" class="select" aria-label="Nhóm câu">
+          <option value="all">Tất cả nhóm câu</option>
+          <option value="mri">Sàng lọc MRI</option>
+          <option value="ct">CT & thuốc cản quang</option>
+          <option value="scan">Trong lúc chụp</option>
+          <option value="after">Sau khi chụp</option>
+        </select>
+
+        <input
+          id="phrase-search"
+          class="select"
+          type="search"
+          placeholder="Tìm câu giao tiếp..."
+          aria-label="Tìm câu giao tiếp"
+        >
+      </div>
+
       <div id="phrase-list" class="phrase-list"></div>
-      <div class="safety"><h3>⚠ Câu hỏi sàng lọc an toàn</h3><p>Ứng dụng chỉ hỗ trợ trình bày câu hỏi. Phải đối chiếu câu trả lời với phiếu sàng lọc và quy trình chính thức của khoa. Câu trả lời “Không” không tự động đồng nghĩa bệnh nhân đủ điều kiện chụp.</p><div class="answers"><button type="button" data-answer="yes">Có</button><button type="button" data-answer="no">Không</button><button type="button" data-answer="unsure">Không rõ</button></div><div id="answer-note" class="answer-note">Chưa ghi nhận câu trả lời.</div></div>
-      <div class="mode-card"><label class="toggleline"><input id="large-text" type="checkbox"> Chữ lớn cho bệnh nhân</label><button id="reset-btn" type="button" class="btn ghost">Đặt lại</button></div>
+
+      <div class="safety">
+        <h3>⚠ Câu hỏi sàng lọc an toàn</h3>
+        <p>
+          Ứng dụng chỉ hỗ trợ trình bày câu hỏi. Phải đối chiếu câu trả lời với phiếu sàng lọc và quy trình chính thức của khoa. Câu trả lời “Không” không tự động đồng nghĩa bệnh nhân đủ điều kiện chụp.
+        </p>
+
+        <div class="answers">
+          <button type="button" data-answer="yes">Có</button>
+          <button type="button" data-answer="no">Không</button>
+          <button type="button" data-answer="unsure">Không rõ</button>
+        </div>
+
+        <div id="answer-note" class="answer-note">Chưa ghi nhận câu trả lời.</div>
+      </div>
+
+      <div class="mode-card">
+        <label class="toggleline">
+          <input id="large-text" type="checkbox">
+          Chữ lớn cho bệnh nhân
+        </label>
+        <button id="reset-btn" type="button" class="btn ghost">Đặt lại</button>
+      </div>
+
     </section>
+
   </main>
-  <div class="footer">Radiology Talk 0.5.3 · Tự động dịch trong khi ghi âm · Chuẩn hóa câu · Không phải thiết bị y tế đã được chứng nhận</div>
+
+  <div class="footer">
+    Radiology Talk 0.6 · Hội thoại hai chiều · Lịch sử dịch · Không phải thiết bị y tế đã được chứng nhận
+  </div>
+
 </div>
+
 <script>
 (() => {
+
   const languages = {
-    en:{label:'ENGLISH',locale:'en-US'}, de:{label:'DEUTSCH',locale:'de-DE'}, ru:{label:'РУССКИЙ',locale:'ru-RU'}, zh:{label:'中文',locale:'zh-CN'}, ja:{label:'日本語',locale:'ja-JP'}, fr:{label:'FRANÇAIS',locale:'fr-FR'}, es:{label:'ESPAÑOL',locale:'es-ES'}, ko:{label:'한국어',locale:'ko-KR'}
+    en:{label:'ENGLISH',locale:'en-US'},
+    de:{label:'DEUTSCH',locale:'de-DE'},
+    ru:{label:'РУССКИЙ',locale:'ru-RU'},
+    zh:{label:'中文',locale:'zh-CN'},
+    ja:{label:'日本語',locale:'ja-JP'},
+    fr:{label:'FRANÇAIS',locale:'fr-FR'},
+    es:{label:'ESPAÑOL',locale:'es-ES'},
+    ko:{label:'한국어',locale:'ko-KR'}
   };
+
   const phrases = [
-    {id:'hello',cat:'mri',title:'Giới thiệu',vi:'Xin chào. Tôi là nhân viên khoa Chẩn đoán hình ảnh.',tr:{en:'Hello. I am a member of the medical imaging team.',de:'Guten Tag. Ich gehöre zum Team der Radiologie.',ru:'Здравствуйте. Я сотрудник отделения лучевой диагностики.',zh:'您好，我是医学影像科的工作人员。',ja:'こんにちは。私は画像診断部門のスタッフです。',fr:'Bonjour. Je fais partie de l’équipe d’imagerie médicale.',es:'Hola. Formo parte del equipo de diagnóstico por imágenes.',ko:'안녕하세요. 영상의학과 직원입니다.'}},
-    {id:'pacemaker',cat:'mri',title:'Thiết bị cấy ghép',safety:true,vi:'Bạn có máy tạo nhịp tim hoặc thiết bị điện tử cấy ghép trong cơ thể không?',tr:{en:'Do you have a pacemaker or any implanted electronic device?',de:'Haben Sie einen Herzschrittmacher oder ein anderes implantiertes elektronisches Gerät?',ru:'У вас есть кардиостимулятор или другое имплантированное электронное устройство?',zh:'您是否安装了心脏起搏器或其他电子植入装置？',ja:'ペースメーカーまたはその他の電子植込み型機器を使用していますか？',fr:'Avez-vous un stimulateur cardiaque ou un autre dispositif électronique implanté ?',es:'¿Tiene un marcapasos u otro dispositivo electrónico implantado?',ko:'심장박동기 또는 다른 전자 삽입형 의료기기를 가지고 계십니까?'}},
-    {id:'metal',cat:'mri',title:'Dị vật kim loại',safety:true,vi:'Bạn có dị vật kim loại hoặc vật liệu cấy ghép trong cơ thể không?',tr:{en:'Do you have any metal fragments or implants in your body?',de:'Haben Sie Metallteile oder Implantate in Ihrem Körper?',ru:'Есть ли в вашем теле металлические инородные тела или имплантаты?',zh:'您的体内是否有金属异物或植入物？',ja:'体内に金属片や金属製のインプラントはありますか？',fr:'Avez-vous des fragments métalliques ou des implants dans votre corps ?',es:'¿Tiene fragmentos metálicos o implantes en el cuerpo?',ko:'몸 안에 금속 이물질이나 삽입물이 있습니까?'}},
-    {id:'eye',cat:'mri',title:'Dị vật kim loại ở mắt',safety:true,vi:'Bạn đã từng bị mảnh kim loại bắn vào mắt hoặc có dị vật kim loại trong mắt chưa?',tr:{en:'Have you ever had a metal fragment enter your eye, or do you have metal in your eye?',de:'Ist Ihnen jemals ein Metallsplitter ins Auge gelangt, oder befindet sich Metall in Ihrem Auge?',ru:'Попадали ли вам когда-либо металлические осколки в глаз или есть ли металл в глазу?',zh:'您是否曾有金属碎片进入眼睛，或眼内是否有金属异物？',ja:'金属片が目に入ったこと、または目の中に金属異物があることはありますか？',fr:'Avez-vous déjà reçu un éclat métallique dans l’œil ou avez-vous un corps métallique dans l’œil ?',es:'¿Alguna vez le ha entrado una esquirla metálica en el ojo o tiene metal en el ojo?',ko:'금속 조각이 눈에 들어간 적이 있거나 눈 안에 금속 이물질이 있습니까?'}},
-    {id:'pregnancy',cat:'mri',title:'Thai kỳ',safety:true,vi:'Bạn có đang mang thai hoặc có khả năng mang thai không?',tr:{en:'Are you pregnant, or is there a possibility that you may be pregnant?',de:'Sind Sie schwanger oder besteht die Möglichkeit, dass Sie schwanger sind?',ru:'Вы беременны или есть ли вероятность беременности?',zh:'您是否怀孕，或有怀孕的可能？',ja:'妊娠中、または妊娠している可能性はありますか？',fr:'Êtes-vous enceinte ou pourriez-vous l’être ?',es:'¿Está embarazada o existe la posibilidad de que lo esté?',ko:'임신 중이거나 임신 가능성이 있습니까?'}},
-    {id:'contrast',cat:'ct',title:'Phản ứng thuốc cản quang',safety:true,vi:'Trước đây, bạn đã từng có phản ứng bất lợi sau khi sử dụng thuốc cản quang chưa?',tr:{en:'Have you ever had an adverse reaction after receiving contrast media?',de:'Hatten Sie schon einmal eine unerwünschte Reaktion nach der Gabe eines Kontrastmittels?',ru:'Была ли у вас когда-либо нежелательная реакция после введения контрастного препарата?',zh:'您以前使用造影剂后是否出现过不良反应？',ja:'以前、造影剤の使用後に副作用が出たことがありますか？',fr:'Avez-vous déjà présenté une réaction indésirable après l’administration d’un produit de contraste ?',es:'¿Ha tenido alguna reacción adversa después de recibir un medio de contraste?',ko:'이전에 조영제를 투여받은 후 이상 반응이 있었습니까?'}},
-    {id:'kidney',cat:'ct',title:'Bệnh thận / lọc máu',safety:true,vi:'Bạn có bệnh thận hoặc đang được điều trị lọc máu không?',tr:{en:'Do you have kidney disease or are you receiving dialysis?',de:'Haben Sie eine Nierenerkrankung oder erhalten Sie eine Dialyse?',ru:'Есть ли у вас заболевание почек или проходите ли вы диализ?',zh:'您是否患有肾脏疾病或正在接受透析？',ja:'腎臓の病気がありますか、または透析を受けていますか？',fr:'Avez-vous une maladie rénale ou êtes-vous sous dialyse ?',es:'¿Tiene una enfermedad renal o recibe diálisis?',ko:'신장 질환이 있거나 투석을 받고 계십니까?'}},
-    {id:'metformin',cat:'ct',title:'Thuốc metformin',safety:true,vi:'Bạn có đang dùng thuốc metformin điều trị đái tháo đường không?',tr:{en:'Are you currently taking metformin for diabetes?',de:'Nehmen Sie derzeit Metformin zur Behandlung von Diabetes ein?',ru:'Принимаете ли вы сейчас метформин для лечения диабета?',zh:'您目前是否正在服用二甲双胍治疗糖尿病？',ja:'糖尿病の治療薬としてメトホルミンを現在服用していますか？',fr:'Prenez-vous actuellement de la metformine pour traiter un diabète ?',es:'¿Está tomando actualmente metformina para tratar la diabetes?',ko:'당뇨병 치료를 위해 현재 메트포르민을 복용하고 계십니까?'}},
-    {id:'still',cat:'scan',title:'Nằm yên',vi:'Vui lòng nằm yên và không cử động trong khi chụp.',tr:{en:'Please lie still and do not move during the scan.',de:'Bitte liegen Sie während der Untersuchung ruhig und bewegen Sie sich nicht.',ru:'Пожалуйста, лежите спокойно и не двигайтесь во время исследования.',zh:'检查过程中请保持静止，不要移动。',ja:'検査中は動かず、じっと横になっていてください。',fr:'Veuillez rester allongé(e) sans bouger pendant l’examen.',es:'Por favor, permanezca tumbado/a y no se mueva durante el estudio.',ko:'검사 중에는 움직이지 말고 가만히 누워 계십시오.'}},
-    {id:'inhale',cat:'scan',title:'Hít vào và nín thở',vi:'Hít vào thật sâu và nín thở cho đến khi tôi yêu cầu thở ra.',tr:{en:'Take a deep breath in and hold it until I ask you to breathe out.',de:'Atmen Sie tief ein und halten Sie den Atem an, bis ich Sie zum Ausatmen auffordere.',ru:'Сделайте глубокий вдох и задержите дыхание, пока я не попрошу вас выдохнуть.',zh:'请深吸一口气并屏住呼吸，直到我让您呼气。',ja:'深く息を吸い、こちらから息を吐くように言うまで止めてください。',fr:'Inspirez profondément et retenez votre souffle jusqu’à ce que je vous dise d’expirer.',es:'Inspire profundamente y contenga la respiración hasta que le indique que exhale.',ko:'깊게 숨을 들이마시고 제가 내쉬라고 할 때까지 숨을 참아 주세요.'}},
-    {id:'breathe',cat:'scan',title:'Thở bình thường',vi:'Bạn có thể thở bình thường.',tr:{en:'You can breathe normally.',de:'Sie können normal weiteratmen.',ru:'Теперь вы можете дышать нормально.',zh:'现在可以正常呼吸。',ja:'普通に呼吸してください。',fr:'Vous pouvez respirer normalement.',es:'Puede respirar normalmente.',ko:'이제 정상적으로 호흡하셔도 됩니다.'}},
-    {id:'discomfort',cat:'scan',title:'Báo khi khó chịu',vi:'Nếu cảm thấy khó chịu hoặc khó thở, hãy báo cho chúng tôi ngay lập tức.',tr:{en:'If you feel unwell or have difficulty breathing, tell us immediately.',de:'Wenn Sie sich unwohl fühlen oder Atemnot haben, informieren Sie uns bitte sofort.',ru:'Если вы почувствуете недомогание или затруднение дыхания, немедленно сообщите нам.',zh:'如果您感到不适或呼吸困难，请立即告知我们。',ja:'気分が悪くなったり、息苦しさを感じたりした場合は、すぐにお知らせください。',fr:'Si vous vous sentez mal ou avez des difficultés à respirer, prévenez-nous immédiatement.',es:'Si se encuentra mal o tiene dificultad para respirar, avísenos de inmediato.',ko:'몸이 불편하거나 호흡 곤란이 있으면 즉시 알려 주십시오.'}},
-    {id:'finished',cat:'after',title:'Kết thúc chụp',vi:'Quá trình chụp đã kết thúc. Vui lòng chờ nhân viên hướng dẫn trước khi rời đi.',tr:{en:'The scan is complete. Please wait for the staff to guide you before leaving.',de:'Die Untersuchung ist beendet. Bitte warten Sie auf die Anweisungen des Personals, bevor Sie gehen.',ru:'Исследование завершено. Пожалуйста, дождитесь указаний персонала, прежде чем уйти.',zh:'检查已结束。离开前请等待工作人员的指引。',ja:'検査は終了しました。退出する前にスタッフの案内をお待ちください。',fr:'L’examen est terminé. Veuillez attendre les instructions du personnel avant de partir.',es:'El estudio ha terminado. Espere las indicaciones del personal antes de marcharse.',ko:'검사가 끝났습니다. 퇴실하기 전에 직원의 안내를 기다려 주세요.'}}
+
+    {
+      id:'hello',
+      cat:'mri',
+      title:'Giới thiệu',
+      vi:'Xin chào. Tôi là nhân viên khoa Chẩn đoán hình ảnh.',
+      tr:{
+        en:'Hello. I am a member of the medical imaging team.',
+        de:'Guten Tag. Ich gehöre zum Team der Radiologie.',
+        ru:'Здравствуйте. Я сотрудник отделения лучевой диагностики.',
+        zh:'您好，我是医学影像科的工作人员。',
+        ja:'こんにちは。私は画像診断部門のスタッフです。',
+        fr:'Bonjour. Je fais partie de l’équipe d’imagerie médicale.',
+        es:'Hola. Formo parte del equipo de diagnóstico por imágenes.',
+        ko:'안녕하세요. 영상의학과 직원입니다.'
+      }
+    },
+
+    {
+      id:'pacemaker',
+      cat:'mri',
+      title:'Thiết bị cấy ghép',
+      safety:true,
+      vi:'Bạn có máy tạo nhịp tim hoặc thiết bị điện tử cấy ghép trong cơ thể không?',
+      tr:{
+        en:'Do you have a pacemaker or any implanted electronic device?',
+        de:'Haben Sie einen Herzschrittmacher oder ein anderes implantiertes elektronisches Gerät?',
+        ru:'У вас есть кардиостимулятор или другое имплантированное электронное устройство?',
+        zh:'您是否安装了心脏起搏器或其他电子植入装置？',
+        ja:'ペースメーカーまたはその他の電子植込み型機器を使用していますか？',
+        fr:'Avez-vous un stimulateur cardiaque ou un autre dispositif électronique implanté ?',
+        es:'¿Tiene un marcapasos u otro dispositivo electrónico implantado?',
+        ko:'심장박동기 또는 다른 전자 삽입형 의료기기를 가지고 계십니까?'
+      }
+    },
+
+    {
+      id:'metal',
+      cat:'mri',
+      title:'Dị vật kim loại',
+      safety:true,
+      vi:'Bạn có dị vật kim loại hoặc vật liệu cấy ghép trong cơ thể không?',
+      tr:{
+        en:'Do you have any metal fragments or implants in your body?',
+        de:'Haben Sie Metallteile oder Implantate in Ihrem Körper?',
+        ru:'Есть ли в вашем теле металлические инородные тела или имплантаты?',
+        zh:'您的体内是否有金属异物或植入物？',
+        ja:'体内に金属片や金属製のインプラントはありますか？',
+        fr:'Avez-vous des fragments métalliques ou des implants dans votre corps ?',
+        es:'¿Tiene fragmentos metálicos o implantes en el cuerpo?',
+        ko:'몸 안에 금속 이물질이나 삽입물이 있습니까?'
+      }
+    },
+
+    {
+      id:'eye',
+      cat:'mri',
+      title:'Dị vật kim loại ở mắt',
+      safety:true,
+      vi:'Bạn đã từng bị mảnh kim loại bắn vào mắt hoặc có dị vật kim loại trong mắt chưa?',
+      tr:{
+        en:'Have you ever had a metal fragment enter your eye, or do you have metal in your eye?',
+        de:'Ist Ihnen jemals ein Metallsplitter ins Auge gelangt, oder befindet sich Metall in Ihrem Auge?',
+        ru:'Попадали ли вам когда-либо металлические осколки в глаз или есть ли металл в глазу?',
+        zh:'您是否曾有金属碎片进入眼睛，或眼内是否有金属异物？',
+        ja:'金属片が目に入ったこと、または目の中に金属異物があることはありますか？',
+        fr:'Avez-vous déjà reçu un éclat métallique dans l’œil ou avez-vous un corps métallique dans l’œil ?',
+        es:'¿Alguna vez le ha entrado una esquirla metálica en el ojo o tiene metal en el ojo?',
+        ko:'금속 조각이 눈에 들어간 적이 있거나 눈 안에 금속 이물질이 있습니까?'
+      }
+    },
+
+    {
+      id:'pregnancy',
+      cat:'mri',
+      title:'Thai kỳ',
+      safety:true,
+      vi:'Bạn có đang mang thai hoặc có khả năng mang thai không?',
+      tr:{
+        en:'Are you pregnant, or is there a possibility that you may be pregnant?',
+        de:'Sind Sie schwanger oder besteht die Möglichkeit, dass Sie schwanger sind?',
+        ru:'Вы беременны или есть ли вероятность беременности?',
+        zh:'您是否怀孕，或有怀孕的可能？',
+        ja:'妊娠中、または妊娠している可能性はありますか？',
+        fr:'Êtes-vous enceinte ou pourriez-vous l’être ?',
+        es:'¿Está embarazada o existe la posibilidad de que lo esté?',
+        ko:'임신 중이거나 임신 가능성이 있습니까?'
+      }
+    },
+
+    {
+      id:'contrast',
+      cat:'ct',
+      title:'Phản ứng thuốc cản quang',
+      safety:true,
+      vi:'Trước đây, bạn đã từng có phản ứng bất lợi sau khi sử dụng thuốc cản quang chưa?',
+      tr:{
+        en:'Have you ever had an adverse reaction after receiving contrast media?',
+        de:'Hatten Sie schon einmal eine unerwünschte Reaktion nach der Gabe eines Kontrastmittels?',
+        ru:'Была ли у вас когда-либо нежелательная реакция после введения контрастного препарата?',
+        zh:'您以前使用造影剂后是否出现过不良反应？',
+        ja:'以前、造影剤の使用後に副作用が出たことがありますか？',
+        fr:'Avez-vous déjà présenté une réaction indésirable après l’administration d’un produit de contraste ?',
+        es:'¿Ha tenido alguna reacción adversa después de recibir un medio de contraste?',
+        ko:'이전에 조영제를 투여받은 후 이상 반응이 있었습니까?'
+      }
+    },
+
+    {
+      id:'kidney',
+      cat:'ct',
+      title:'Bệnh thận / lọc máu',
+      safety:true,
+      vi:'Bạn có bệnh thận hoặc đang được điều trị lọc máu không?',
+      tr:{
+        en:'Do you have kidney disease or are you receiving dialysis?',
+        de:'Haben Sie eine Nierenerkrankung oder erhalten Sie eine Dialyse?',
+        ru:'Есть ли у вас заболевание почек или проходите ли вы диализ?',
+        zh:'您是否患有肾脏疾病或正在接受透析？',
+        ja:'腎臓の病気がありますか、または透析を受けていますか？',
+        fr:'Avez-vous une maladie rénale ou êtes-vous sous dialyse ?',
+        es:'¿Tiene una enfermedad renal o recibe diálisis?',
+        ko:'신장 질환이 있거나 투석을 받고 계십니까?'
+      }
+    },
+
+    {
+      id:'metformin',
+      cat:'ct',
+      title:'Thuốc metformin',
+      safety:true,
+      vi:'Bạn có đang dùng thuốc metformin điều trị đái tháo đường không?',
+      tr:{
+        en:'Are you currently taking metformin for diabetes?',
+        de:'Nehmen Sie derzeit Metformin zur Behandlung von Diabetes ein?',
+        ru:'Принимаете ли вы сейчас метформин для лечения диабета?',
+        zh:'您目前是否正在服用二甲双胍治疗糖尿病？',
+        ja:'糖尿病の治療薬としてメトホルミンを現在服用していますか？',
+        fr:'Prenez-vous actuellement de la metformine pour traiter un diabète ?',
+        es:'¿Está tomando actualmente metformina para tratar la diabetes?',
+        ko:'당뇨병 치료를 위해 현재 메트포르민을 복용하고 계십니까?'
+      }
+    },
+
+    {
+      id:'still',
+      cat:'scan',
+      title:'Nằm yên',
+      vi:'Vui lòng nằm yên và không cử động trong khi chụp.',
+      tr:{
+        en:'Please lie still and do not move during the scan.',
+        de:'Bitte liegen Sie während der Untersuchung ruhig und bewegen Sie sich nicht.',
+        ru:'Пожалуйста, лежите спокойно и не двигайтесь во время исследования.',
+        zh:'检查过程中请保持静止，不要移动。',
+        ja:'検査中は動かず、じっと横になっていてください。',
+        fr:'Veuillez rester allongé(e) sans bouger pendant l’examen.',
+        es:'Por favor, permanezca tumbado/a y no se mueva durante el estudio.',
+        ko:'검사 중에는 움직이지 말고 가만히 누워 계십시오.'
+      }
+    },
+
+    {
+      id:'inhale',
+      cat:'scan',
+      title:'Hít vào và nín thở',
+      vi:'Hít vào thật sâu và nín thở cho đến khi tôi yêu cầu thở ra.',
+      tr:{
+        en:'Take a deep breath in and hold it until I ask you to breathe out.',
+        de:'Atmen Sie tief ein und halten Sie den Atem an, bis ich Sie zum Ausatmen auffordere.',
+        ru:'Сделайте глубокий вдох и задержите дыхание, пока я не попрошу вас выдохнуть.',
+        zh:'请深吸一口气并屏住呼吸，直到我让您呼气。',
+        ja:'深く息を吸い、こちらから息を吐くように言うまで止めてください。',
+        fr:'Inspirez profondément et retenez votre souffle jusqu’à ce que je vous dise d’expirer.',
+        es:'Inspire profundamente y contenga la respiración hasta que le indique que exhale.',
+        ko:'깊게 숨을 들이마시고 제가 내쉬라고 할 때까지 숨을 참아 주세요.'
+      }
+    },
+
+    {
+      id:'breathe',
+      cat:'scan',
+      title:'Thở bình thường',
+      vi:'Bạn có thể thở bình thường.',
+      tr:{
+        en:'You can breathe normally.',
+        de:'Sie können normal weiteratmen.',
+        ru:'Теперь вы можете дышать нормально.',
+        zh:'现在可以正常呼吸。',
+        ja:'普通に呼吸してください。',
+        fr:'Vous pouvez respirer normalement.',
+        es:'Puede respirar normalmente.',
+        ko:'이제 정상적으로 호흡하셔도 됩니다.'
+      }
+    },
+
+    {
+      id:'discomfort',
+      cat:'scan',
+      title:'Báo khi khó chịu',
+      vi:'Nếu cảm thấy khó chịu hoặc khó thở, hãy báo cho chúng tôi ngay lập tức.',
+      tr:{
+        en:'If you feel unwell or have difficulty breathing, tell us immediately.',
+        de:'Wenn Sie sich unwohl fühlen oder Atemnot haben, informieren Sie uns bitte sofort.',
+        ru:'Если вы почувствуете недомогание или затруднение дыхания, немедленно сообщите нам.',
+        zh:'如果您感到不适或呼吸困难，请立即告知我们。',
+        ja:'気分が悪くなったり、息苦しさを感じたりした場合は、すぐにお知らせください。',
+        fr:'Si vous vous sentez mal ou avez des difficultés à respirer, prévenez-nous immédiatement.',
+        es:'Si se encuentra mal o tiene dificultad para respirar, avísenos de inmediato.',
+        ko:'몸이 불편하거나 호흡 곤란이 있으면 즉시 알려 주십시오.'
+      }
+    },
+
+    {
+      id:'finished',
+      cat:'after',
+      title:'Kết thúc chụp',
+      vi:'Quá trình chụp đã kết thúc. Vui lòng chờ nhân viên hướng dẫn trước khi rời đi.',
+      tr:{
+        en:'The scan is complete. Please wait for the staff to guide you before leaving.',
+        de:'Die Untersuchung ist beendet. Bitte warten Sie auf die Anweisungen des Personals, bevor Sie gehen.',
+        ru:'Исследование завершено. Пожалуйста, дождитесь указаний персонала, прежде чем уйти.',
+        zh:'检查已结束。离开前请等待工作人员的指引。',
+        ja:'検査は終了しました。退出する前にスタッフの案内をお待ちください。',
+        fr:'L’examen est terminé. Veuillez attendre les instructions du personnel avant de partir.',
+        es:'El estudio ha terminado. Espere las indicaciones del personal antes de marcharse.',
+        ko:'검사가 끝났습니다. 퇴실하기 전에 직원의 안내를 기다려 주세요.'
+      }
+    }
+
   ];
+
   const $ = id => document.getElementById(id);
-  let direction = 'staff'; let currentPhrase = null; let currentTranslation = ''; let answerChoice = '';
+
+  let direction = 'staff';
+  let currentPhrase = null;
+  let currentTranslation = '';
+  let answerChoice = '';
+
   let speechRecognition = null;
   let listening = false;
+
   let speechFinalText = '';
+  let speechPendingText = '';
+
   let speechRestartTimer = null;
   let speechTranslationTimer = null;
-  let lastSpeechTranslationText = '';
+
+  let speechTranslationQueue = Promise.resolve();
+
   let translationRequestId = 0;
   let translateAfterSpeechStop = false;
-  const catNames = {mri:'Sàng lọc MRI',ct:'CT & thuốc cản quang',scan:'Trong lúc chụp',after:'Sau khi chụp'};
-  // Các câu giao tiếp phổ biến đã được biên soạn thủ công. Ưu tiên các câu này
-  // trước dịch máy để tránh bản dịch sai nghiêm trọng với câu hỏi y khoa cơ bản.
+
+  const catNames = {
+    mri:'Sàng lọc MRI',
+    ct:'CT & thuốc cản quang',
+    scan:'Trong lúc chụp',
+    after:'Sau khi chụp'
+  };
+
+  // CHUẨN HÓA VĂN BẢN
+
   function normalizePhrase(value){
-    // Chuẩn hóa dấu tiếng Việt, Unicode, dấu câu và khoảng trắng để các biến thể
-    // như khoẻ/khỏe hoặc câu có/không có dấu câu được nhận diện thống nhất.
-    return String(value||'').toLocaleLowerCase('vi').normalize('NFD')
-      .replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')
+    return String(value||'')
+      .toLocaleLowerCase('vi')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g,'')
+      .replace(/đ/g,'d')
       .replace(/[\u200b-\u200d\ufeff]/g,'')
-      .replace(/[.,!?;:。！？]+/g,' ').replace(/[“”"'’]/g,'')
-      .replace(/\s+/g,' ').trim();
+      .replace(/[.,!?;:。！？]+/g,' ')
+      .replace(/[“”"'’]/g,'')
+      .replace(/\s+/g,' ')
+      .trim();
   }
+
+  // TỪ ĐIỂN CÂU DỊCH ĐÃ BIÊN SOẠN
+
   const verifiedPhrases = {
-    'vi>en': {
+
+    'vi>en':{
       'bạn bao nhiêu tuổi':'How old are you?',
       'bạn bao nhiêu tuổi vậy':'How old are you?',
       'năm nay bạn bao nhiêu tuổi':'How old are you?',
@@ -187,7 +1168,8 @@ h1{font-size:25px;letter-spacing:-.55px}.subtitle{font-size:13px}
       'bạn có thể thở bình thường':'You can breathe normally.',
       'bạn có hiểu tôi nói không':'Do you understand me?'
     },
-    'en>vi': {
+
+    'en>vi':{
       'how old are you':'Bạn bao nhiêu tuổi?',
       'how are you':'Bạn khỏe không?',
       'are you well':'Bạn có khỏe không?',
@@ -204,208 +1186,1218 @@ h1{font-size:25px;letter-spacing:-.55px}.subtitle{font-size:13px}
       'please hold your breath':'Vui lòng nín thở.',
       'you can breathe normally':'Bạn có thể thở bình thường.'
     }
+
   };
+
   function getVerifiedTranslation(text,source,target){
     const dictionary=verifiedPhrases[source+'>'+target];
+
     if(!dictionary)return '';
+
     const normalized=normalizePhrase(text);
-    // So sánh bằng khóa đã chuẩn hóa; không phụ thuộc dấu tiếng Việt/Unicode.
+
     for(const [key,value] of Object.entries(dictionary)){
       if(normalizePhrase(key)===normalized)return value;
     }
+
     return '';
   }
-  function setDirection(next){if(listening)stopListening(false);direction=next;$('staff-mode').classList.toggle('active',next==='staff');$('patient-mode').classList.toggle('active',next==='patient');$('input-label').textContent=next==='staff'?'Nội dung tiếng Việt':'Nội dung '+languages[$('language').value].label;$('source-text').placeholder=next==='staff'?'Nhập câu tiếng Việt cần trao đổi...':'Nhập câu bệnh nhân nói bằng '+languages[$('language').value].label+'...';$('result-label').textContent='BẢN DỊCH · '+(next==='staff'?languages[$('language').value].label:'TIẾNG VIỆT');clearResult();}
-  function clearResult(){currentTranslation='';$('translated-text').textContent='Bản dịch sẽ hiển thị tại đây.';$('backtranslation').hidden=true;$('result-state').textContent='Chưa có nội dung';$('speak-btn').disabled=true;$('copy-btn').disabled=true;$('status').textContent='Sẵn sàng.';$('patient-big').textContent='Bản dịch sẽ xuất hiện ở đây.';}
-  function renderPhrases(){const cat=$('category').value;const query=($('phrase-search')?.value||'').trim().toLocaleLowerCase('vi');const list=phrases.filter(p=>(cat==='all'||p.cat===cat)&&(!query||p.title.toLocaleLowerCase('vi').includes(query)||p.vi.toLocaleLowerCase('vi').includes(query)));$('phrase-list').innerHTML='';if(!list.length){$('phrase-list').innerHTML='<div class="status">Không tìm thấy câu phù hợp. Hãy thử từ khóa khác.</div>';return;}list.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='phrase'+(currentPhrase===p.id?' selected':'');b.dataset.id=p.id;b.innerHTML='<small>'+catNames[p.cat]+(p.safety?' · SÀNG LỌC':'')+'</small>'+escapeHtml(p.title)+'<br><span>'+escapeHtml(p.vi)+'</span>';b.addEventListener('click',()=>choosePhrase(p.id));$('phrase-list').appendChild(b);});}
-  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-  function choosePhrase(id){const p=phrases.find(x=>x.id===id);if(!p)return;currentPhrase=id;setDirection('staff');$('source-text').value=p.vi;renderPhrases();translate();}
-  function findPhraseByText(text,lang){const t=text.trim().toLocaleLowerCase();return phrases.find(p=>p.tr[lang]&&p.tr[lang].trim().toLocaleLowerCase()===t)||null;}
-  async function translate(textOverride=null, automatic=false){
-    const requestId=++translationRequestId;
-    const text=(typeof textOverride==='string'?textOverride:$('source-text').value).trim();
-    if(!text){$('status').textContent='Hãy nhập câu hoặc nói vào micro trước.';return false;}
-    const lang=$('language').value;
-    const source=direction==='staff'?'vi':lang;
-    const target=direction==='staff'?lang:'vi';
-    const pair=source+'|'+target;
-    const p=direction==='staff'
-      ? phrases.find(x=>x.vi.trim().toLocaleLowerCase()===text.toLocaleLowerCase())||null
-      : findPhraseByText(text,lang);
-    const verified=getVerifiedTranslation(text,source,target);
-    const sample=p?(direction==='staff'?p.tr[lang]:p.vi):'';
-    $('translate-btn').disabled=true;$('result-state').textContent='Đang dịch…';
-    $('translated-text').textContent='Đang xử lý bản dịch…';$('status').textContent=verified?'Đang đối chiếu câu với từ điển đã kiểm chứng…':'Đang kết nối dịch vụ dịch trực tuyến. Vui lòng chờ.';
-    try{
-      let output=verified || sample;
-      if(!output){
-        const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+encodeURIComponent(pair);
-        const response=await fetch(url,{method:'GET'});
-        if(!response.ok)throw new Error('HTTP '+response.status);
-        const data=await response.json();
-        if(data.responseStatus!==200||!data.responseData||!data.responseData.translatedText)throw new Error(data.responseDetails||'Dịch vụ không trả về bản dịch');
-        output=data.responseData.translatedText;
-      }
-      if(requestId!==translationRequestId)return false;
-      currentPhrase=p?p.id:null;currentTranslation=output;
-      $('translated-text').textContent=output;$('result-state').textContent=verified?'Câu dịch biên soạn':(p?'Câu mẫu đã xác minh':'Dịch máy trực tuyến');
-      $('speak-btn').disabled=false;$('copy-btn').disabled=false;
-      $('backtranslation').hidden=false;$('backtranslation').textContent=verified?'Câu dịch cố định đã biên soạn cho giao tiếp y khoa cơ bản.':(p?'Ý nghĩa gốc: '+(direction==='staff'?p.vi:p.tr[lang]):'Nguồn: '+(source.toUpperCase())+' → '+target.toUpperCase()+' · Dịch máy tự động, cần kiểm tra thuật ngữ và ý nghĩa trước khi dùng.');
-      $('patient-big').textContent=output;
-      $('status').textContent=automatic?'Đã tự động dịch nội dung vừa nhận dạng. Hãy kiểm tra lại ý nghĩa trước khi giao tiếp.':(verified?'Đã dùng câu dịch biên soạn sẵn.':(p?'Đã dùng bản dịch câu mẫu.':'Đã dịch câu tự do qua dịch vụ trực tuyến. Hãy kiểm tra lại ý nghĩa; không dùng bản dịch máy làm căn cứ duy nhất cho quyết định y khoa.'));
-      renderPhrases();return true;
-    }catch(e){
-      if(requestId!==translationRequestId)return false;
-      currentTranslation='';$('translated-text').textContent='Không thể dịch lúc này. Hãy kiểm tra kết nối Internet hoặc thử lại sau.';
-      $('result-state').textContent='Lỗi dịch trực tuyến';$('speak-btn').disabled=true;$('copy-btn').disabled=true;$('backtranslation').hidden=true;
-      $('status').textContent='Dịch vụ dịch không phản hồi: '+e.message+'. Bạn vẫn có thể chọn câu mẫu có sẵn.';$('patient-big').textContent='Chưa có bản dịch.';return false;
-    }finally{if(requestId===translationRequestId)$('translate-btn').disabled=false;}
-  }
-  function speak(){if(!currentTranslation)return;if(!('speechSynthesis'in window)){ $('status').textContent='Trình duyệt này không hỗ trợ đọc văn bản.';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(currentTranslation);u.lang=direction==='staff'?languages[$('language').value].locale:'vi-VN';u.rate=.9;window.speechSynthesis.speak(u);$('status').textContent='Đang yêu cầu giọng đọc của thiết bị. Giọng đọc tùy dữ liệu TTS đã cài.';}
-  function updateMicButton(active){
-    const button=$('mic-btn');
-    button.classList.toggle('recording',active);
-    button.setAttribute('aria-pressed',active?'true':'false');
-    button.textContent=active?'⏹ Kết thúc ghi âm':'🎙 Bắt đầu nói';
-  }
-  // Chỉ dịch phần lời nói đã được trình duyệt xác nhận là final.
-  // Debounce giúp gom các từ thành cụm câu và hạn chế gọi dịch vụ quá dày.
-  function scheduleSpeechTranslation(){
-    if(speechTranslationTimer){clearTimeout(speechTranslationTimer);speechTranslationTimer=null;}
-    const finalText=speechFinalText.trim();
-    if(!finalText||finalText===lastSpeechTranslationText)return;
-    speechTranslationTimer=setTimeout(async()=>{
-      speechTranslationTimer=null;
-      const latestText=speechFinalText.trim();
-      if(!listening||!latestText||latestText===lastSpeechTranslationText)return;
-      lastSpeechTranslationText=latestText;
-      $('status').textContent='Đã nhận dạng được câu nói. Đang tự động dịch…';
-      const ok=await translate(latestText,true);
-      if(!ok&&lastSpeechTranslationText===latestText)lastSpeechTranslationText='';
-    },900);
+
+  // CHUẨN HÓA DẤU KẾT CÂU
+
+  function ensureSentencePunctuation(text,lang){
+    let value=String(text||'').trim();
+
+    if(!value)return '';
+
+    value=value.replace(/[,;:\s]+$/,'');
+
+    if(/[.!?。！？]$/.test(value))return value;
+
+    return value+(lang==='zh'||lang==='ja'?'。':'.');
   }
 
-  function finishSpeechRecognition(){
-    if(speechTranslationTimer){clearTimeout(speechTranslationTimer);speechTranslationTimer=null;}
-    updateMicButton(false);
-    speechRecognition=null;
-    if(translateAfterSpeechStop){
-      translateAfterSpeechStop=false;
-      if($('source-text').value.trim()){
-        $('status').textContent='Đã kết thúc nhận dạng giọng nói. Đang dịch nội dung…';
-        translate();
-      }else{
-        $('status').textContent='Chưa nhận diện được nội dung. Bạn có thể thử lại hoặc nhập bằng bàn phím.';
+  // TÁCH CÂU NHẬN DẠNG GIỌNG NÓI
+
+  function splitSpeechSentences(text,lang){
+    const value=String(text||'').trim();
+
+    if(!value)return [];
+
+    if(typeof Intl!=='undefined' && Intl.Segmenter){
+      try{
+        const locale=lang==='vi'?'vi-VN':languages[lang]?.locale||'en-US';
+        const segmenter=new Intl.Segmenter(locale,{granularity:'sentence'});
+
+        const segments=Array.from(segmenter.segment(value))
+          .map(item=>item.segment.trim())
+          .filter(Boolean);
+
+        if(segments.length)return segments;
+      }catch(e){}
+    }
+
+    return value.match(/[^.!?。！？]+[.!?。！？]*|[.!?。！？]+/g)
+      ?.map(item=>item.trim())
+      .filter(Boolean) || [value];
+  }
+
+  // LỊCH SỬ HỘI THOẠI
+
+  function addConversationEntry(sourceText,translatedText,sourceLang,targetLang){
+
+    const container=$('conversation-history');
+
+    const empty=container.querySelector('.conversation-empty');
+
+    if(empty)empty.remove();
+
+    const sourceLabel=sourceLang==='vi'
+      ?'NHÂN VIÊN · TIẾNG VIỆT'
+      :'BỆNH NHÂN · '+languages[sourceLang].label;
+
+    const targetLabel=targetLang==='vi'
+      ?'BẢN DỊCH · TIẾNG VIỆT'
+      :'BẢN DỊCH · '+languages[targetLang].label;
+
+    const number=container.querySelectorAll('.conversation-item').length+1;
+
+    const item=document.createElement('article');
+    item.className='conversation-item';
+
+    const meta=document.createElement('div');
+    meta.className='conversation-meta';
+    meta.textContent='LƯỢT TRAO ĐỔI '+number;
+
+    const originalLabel=document.createElement('div');
+    originalLabel.className='conversation-label';
+    originalLabel.textContent=sourceLabel;
+
+    const original=document.createElement('div');
+    original.className='conversation-original';
+    original.textContent=ensureSentencePunctuation(sourceText,sourceLang);
+
+    const translationLabel=document.createElement('div');
+    translationLabel.className='conversation-label';
+    translationLabel.textContent=targetLabel;
+
+    const translation=document.createElement('div');
+    translation.className='conversation-translation';
+    translation.textContent=ensureSentencePunctuation(translatedText,targetLang);
+
+    item.append(
+      meta,
+      originalLabel,
+      original,
+      translationLabel,
+      translation
+    );
+
+    container.appendChild(item);
+
+    // Giữ tối đa 100 lượt trao đổi để tránh lịch sử quá dài.
+    while(container.querySelectorAll('.conversation-item').length>100){
+      container.querySelector('.conversation-item').remove();
+    }
+  }
+
+  function clearConversationHistory(){
+    $('conversation-history').innerHTML=
+      '<div class="conversation-empty">Các lượt trao đổi sẽ xuất hiện tại đây.</div>';
+  }
+
+  // GIAO DIỆN VÀ CHIỀU DỊCH
+
+  function setDirection(next){
+
+    if(listening)stopListening(false);
+
+    direction=next;
+
+    $('staff-mode').classList.toggle('active',next==='staff');
+    $('patient-mode').classList.toggle('active',next==='patient');
+
+    $('input-label').textContent=
+      next==='staff'
+      ?'Nội dung tiếng Việt'
+      :'Nội dung '+languages[$('language').value].label;
+
+    $('source-text').placeholder=
+      next==='staff'
+      ?'Nhập câu tiếng Việt cần trao đổi...'
+      :'Nhập câu bệnh nhân nói bằng '+languages[$('language').value].label+'...';
+
+    $('result-label').textContent=
+      'BẢN DỊCH · '+(next==='staff'
+      ?languages[$('language').value].label
+      :'TIẾNG VIỆT');
+
+    clearResult();
+  }
+
+  function clearResult(){
+
+    currentTranslation='';
+
+    $('translated-text').textContent='Bản dịch sẽ hiển thị tại đây.';
+    $('backtranslation').hidden=true;
+    $('result-state').textContent='Chưa có nội dung';
+
+    $('speak-btn').disabled=true;
+    $('copy-btn').disabled=true;
+
+    $('status').textContent='Sẵn sàng.';
+
+    $('patient-big').textContent='Bản dịch sẽ xuất hiện ở đây.';
+  }
+
+  // HIỂN THỊ THƯ VIỆN CÂU MẪU
+
+  function renderPhrases(){
+
+    const cat=$('category').value;
+
+    const query=($('phrase-search')?.value||'')
+      .trim()
+      .toLocaleLowerCase('vi');
+
+    const list=phrases.filter(p=>
+      (cat==='all'||p.cat===cat) &&
+      (
+        !query ||
+        p.title.toLocaleLowerCase('vi').includes(query) ||
+        p.vi.toLocaleLowerCase('vi').includes(query)
+      )
+    );
+
+    $('phrase-list').innerHTML='';
+
+    if(!list.length){
+      $('phrase-list').innerHTML=
+        '<div class="status">Không tìm thấy câu phù hợp. Hãy thử từ khóa khác.</div>';
+      return;
+    }
+
+    list.forEach(p=>{
+
+      const b=document.createElement('button');
+
+      b.type='button';
+      b.className='phrase'+(currentPhrase===p.id?' selected':'');
+      b.dataset.id=p.id;
+
+      b.innerHTML=
+        '<small>'+catNames[p.cat]+(p.safety?' · SÀNG LỌC':'')+'</small>'+
+        escapeHtml(p.title)+
+        '<br><span>'+escapeHtml(p.vi)+'</span>';
+
+      b.addEventListener('click',()=>choosePhrase(p.id));
+
+      $('phrase-list').appendChild(b);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g,c=>({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[c]));
+  }
+
+  function choosePhrase(id){
+
+    const p=phrases.find(x=>x.id===id);
+
+    if(!p)return;
+
+    currentPhrase=id;
+
+    setDirection('staff');
+
+    $('source-text').value=p.vi;
+
+    renderPhrases();
+
+    translate();
+  }
+
+  function findPhraseByText(text,lang){
+
+    const t=text.trim().toLocaleLowerCase();
+
+    return phrases.find(p=>
+      p.tr[lang] &&
+      p.tr[lang].trim().toLocaleLowerCase()===t
+    )||null;
+  }
+
+  // CHỨC NĂNG DỊCH CHÍNH
+
+  async function translate(textOverride=null,automatic=false){
+
+    const requestId=++translationRequestId;
+
+    const text=(
+      typeof textOverride==='string'
+      ?textOverride
+      :$('source-text').value
+    ).trim();
+
+    if(!text){
+      $('status').textContent='Hãy nhập câu hoặc nói vào micro trước.';
+      return false;
+    }
+
+    const lang=$('language').value;
+
+    const source=direction==='staff'?'vi':lang;
+    const target=direction==='staff'?lang:'vi';
+
+    const pair=source+'|'+target;
+
+    const p=direction==='staff'
+      ?phrases.find(x=>
+        x.vi.trim().toLocaleLowerCase()===text.toLocaleLowerCase()
+      )||null
+      :findPhraseByText(text,lang);
+
+    const verified=getVerifiedTranslation(text,source,target);
+
+    const sample=p
+      ?(direction==='staff'?p.tr[lang]:p.vi)
+      :'';
+
+    $('translate-btn').disabled=true;
+
+    $('result-state').textContent='Đang dịch…';
+    $('translated-text').textContent='Đang xử lý bản dịch…';
+
+    $('status').textContent=verified
+      ?'Đang đối chiếu câu với từ điển đã biên soạn…'
+      :'Đang kết nối dịch vụ dịch trực tuyến. Vui lòng chờ.';
+
+    try{
+
+      let output=verified||sample;
+
+      if(!output){
+
+        const url=
+          'https://api.mymemory.translated.net/get?q='+
+          encodeURIComponent(text)+
+          '&langpair='+
+          encodeURIComponent(pair);
+
+        const response=await fetch(url,{method:'GET'});
+
+        if(!response.ok){
+          throw new Error('HTTP '+response.status);
+        }
+
+        const data=await response.json();
+
+        if(
+          data.responseStatus!==200 ||
+          !data.responseData ||
+          !data.responseData.translatedText
+        ){
+          throw new Error(
+            data.responseDetails||'Dịch vụ không trả về bản dịch'
+          );
+        }
+
+        output=data.responseData.translatedText;
+      }
+
+      if(requestId!==translationRequestId)return false;
+
+      // Chuẩn hóa dấu câu trước khi hiển thị và lưu lịch sử.
+      output=ensureSentencePunctuation(output,target);
+
+      const originalForHistory=ensureSentencePunctuation(text,source);
+
+      currentPhrase=p?p.id:null;
+      currentTranslation=output;
+
+      $('translated-text').textContent=output;
+
+      // Ghi lại từng cặp câu gốc và bản dịch.
+      addConversationEntry(
+        originalForHistory,
+        output,
+        source,
+        target
+      );
+
+      $('result-state').textContent=
+        verified
+        ?'Câu dịch biên soạn'
+        :(p?'Câu mẫu đã xác minh':'Dịch máy trực tuyến');
+
+      $('speak-btn').disabled=false;
+      $('copy-btn').disabled=false;
+
+      $('backtranslation').hidden=false;
+
+      $('backtranslation').textContent=
+        verified
+        ?'Câu dịch cố định đã biên soạn cho giao tiếp y khoa cơ bản.'
+        :(p
+          ?'Ý nghĩa gốc: '+(direction==='staff'?p.vi:p.tr[lang])
+          :'Nguồn: '+source.toUpperCase()+' → '+target.toUpperCase()+
+           ' · Dịch máy tự động, cần kiểm tra thuật ngữ và ý nghĩa trước khi dùng.'
+        );
+
+      $('patient-big').textContent=output;
+
+      $('status').textContent=automatic
+        ?'Đã tự động dịch câu vừa nhận dạng. Câu đã được lưu vào lịch sử.'
+        :(verified
+          ?'Đã dùng câu dịch biên soạn sẵn.'
+          :(p
+            ?'Đã dùng bản dịch câu mẫu.'
+            :'Đã dịch câu tự do qua dịch vụ trực tuyến. Hãy kiểm tra lại ý nghĩa; không dùng bản dịch máy làm căn cứ duy nhất cho quyết định y khoa.'
+          )
+        );
+
+      renderPhrases();
+
+      return true;
+
+    }catch(e){
+
+      if(requestId!==translationRequestId)return false;
+
+      currentTranslation='';
+
+      $('translated-text').textContent=
+        'Không thể dịch lúc này. Hãy kiểm tra kết nối Internet hoặc thử lại sau.';
+
+      $('result-state').textContent='Lỗi dịch trực tuyến';
+
+      $('speak-btn').disabled=true;
+      $('copy-btn').disabled=true;
+
+      $('backtranslation').hidden=true;
+
+      $('status').textContent=
+        'Dịch vụ dịch không phản hồi: '+e.message+
+        '. Bạn vẫn có thể chọn câu mẫu có sẵn.';
+
+      $('patient-big').textContent='Chưa có bản dịch.';
+
+      return false;
+
+    }finally{
+
+      if(requestId===translationRequestId){
+        $('translate-btn').disabled=false;
       }
     }
   }
-  function stopListening(shouldTranslate=true){
-    if(!listening)return;
-    listening=false;
-    translateAfterSpeechStop=shouldTranslate;
-    if(speechRestartTimer){clearTimeout(speechRestartTimer);speechRestartTimer=null;}
-    if(speechTranslationTimer){clearTimeout(speechTranslationTimer);speechTranslationTimer=null;}
-    $('status').textContent='Đang kết thúc nhận dạng giọng nói…';
-    try{speechRecognition&&speechRecognition.stop();}catch(e){finishSpeechRecognition();}
+
+  // ĐỌC BẢN DỊCH
+
+  function speak(){
+
+    if(!currentTranslation)return;
+
+    if(!('speechSynthesis'in window)){
+      $('status').textContent='Trình duyệt này không hỗ trợ đọc văn bản.';
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const u=new SpeechSynthesisUtterance(currentTranslation);
+
+    u.lang=direction==='staff'
+      ?languages[$('language').value].locale
+      :'vi-VN';
+
+    u.rate=.9;
+
+    window.speechSynthesis.speak(u);
+
+    $('status').textContent=
+      'Đang yêu cầu giọng đọc của thiết bị. Giọng đọc tùy dữ liệu TTS đã cài.';
   }
-  function listen(){
-    if(listening){stopListening(true);return;}
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){$('status').textContent='Trình duyệt không hỗ trợ nhận dạng giọng nói. Bạn có thể nhập bằng bàn phím.';return;}
-    const r=new SR();
-    speechRecognition=r;
-    speechFinalText=$('source-text').value.trim();
-    if(speechFinalText)speechFinalText+=' ';
-    translateAfterSpeechStop=false;
-    lastSpeechTranslationText='';
-    if(speechTranslationTimer){clearTimeout(speechTranslationTimer);speechTranslationTimer=null;}
-    r.lang=direction==='staff'?'vi-VN':languages[$('language').value].locale;
-    r.continuous=true;
-    r.interimResults=true;
-    r.maxAlternatives=1;
-    r.onstart=()=>{
-      listening=true;
-      updateMicButton(true);
-      $('status').textContent='Đang nghe. Bản dịch sẽ tự cập nhật sau mỗi cụm câu nhận dạng được.';
-    };
-    r.onresult=e=>{
-      let interim='';
-      let hasFinalResult=false;
-      for(let i=e.resultIndex;i<e.results.length;i++){
-        const part=e.results[i][0].transcript.trim();
-        if(!part)continue;
-        if(e.results[i].isFinal){speechFinalText+=part+' ';hasFinalResult=true;}
-        else interim+=part+' ';
+
+  // GIAO DIỆN MICRO
+
+  function updateMicButton(active){
+
+    const button=$('mic-btn');
+
+    button.classList.toggle('recording',active);
+
+    button.setAttribute('aria-pressed',active?'true':'false');
+
+    button.textContent=active
+      ?'⏹ Kết thúc ghi âm'
+      :'🎙 Bắt đầu nói';
+  }
+
+  // ĐƯA CÂU VÀO HÀNG ĐỢI DỊCH
+
+  function enqueueSpeechTranslation(text){
+
+    const sourceLang=direction==='staff'
+      ?'vi'
+      :$('language').value;
+
+    const segments=splitSpeechSentences(text,sourceLang);
+
+    if(!segments.length)return;
+
+    speechTranslationQueue=speechTranslationQueue
+      .catch(()=>{})
+      .then(async()=>{
+
+        for(let i=0;i<segments.length;i++){
+
+          const ok=await translate(segments[i],true);
+
+          if(!ok){
+
+            const remaining=segments.slice(i).join(' ');
+
+            speechPendingText=
+              (remaining+' '+speechPendingText).trim();
+
+            break;
+          }
+        }
+
+      });
+  }
+
+  // TỰ ĐỘNG DỊCH PHẦN LỜI NÓI MỚI
+
+  function scheduleSpeechTranslation(){
+
+    if(speechTranslationTimer){
+      clearTimeout(speechTranslationTimer);
+      speechTranslationTimer=null;
+    }
+
+    if(!speechPendingText.trim())return;
+
+    speechTranslationTimer=setTimeout(()=>{
+
+      speechTranslationTimer=null;
+
+      const segment=speechPendingText.trim();
+
+      speechPendingText='';
+
+      if(!segment)return;
+
+      enqueueSpeechTranslation(segment);
+
+    },900);
+  }
+
+  // KẾT THÚC NHẬN DẠNG GIỌNG NÓI
+
+  function finishSpeechRecognition(){
+
+    if(speechTranslationTimer){
+      clearTimeout(speechTranslationTimer);
+      speechTranslationTimer=null;
+    }
+
+    updateMicButton(false);
+
+    speechRecognition=null;
+
+    if(translateAfterSpeechStop){
+
+      translateAfterSpeechStop=false;
+
+      const pending=speechPendingText.trim();
+
+      speechPendingText='';
+
+      if(pending){
+
+        $('status').textContent='Đang hoàn tất bản dịch cuối cùng…';
+
+        enqueueSpeechTranslation(pending);
+
+      }else{
+
+        $('status').textContent=
+          $('source-text').value.trim()
+          ?'Đã kết thúc ghi âm. Các câu đã nhận dạng được lưu trong lịch sử.'
+          :'Chưa nhận diện được nội dung. Bạn có thể thử lại hoặc nhập bằng bàn phím.';
       }
-      $('source-text').value=(speechFinalText+interim).trim();
-      if(hasFinalResult)scheduleSpeechTranslation();
-      if(!hasFinalResult)$('status').textContent='Đang nhận dạng lời nói… Bản dịch sẽ tự xuất hiện khi câu được nhận dạng hoàn chỉnh.';
-    };
-    r.onerror=e=>{
-      const fatal=['not-allowed','service-not-allowed','audio-capture','language-not-supported','network'];
-      if(fatal.includes(e.error)){
-        listening=false;
-        translateAfterSpeechStop=false;
-        if(speechRestartTimer){clearTimeout(speechRestartTimer);speechRestartTimer=null;}
-        if(speechTranslationTimer){clearTimeout(speechTranslationTimer);speechTranslationTimer=null;}
-        const messages={
-          'not-allowed':'Micro chưa được cấp quyền. Hãy cho phép trình duyệt sử dụng micro.',
-          'service-not-allowed':'Dịch vụ nhận dạng giọng nói không được trình duyệt cho phép.',
-          'audio-capture':'Không tìm thấy micro hoặc micro đang bị ứng dụng khác chiếm dụng.',
-          'language-not-supported':'Ngôn ngữ nhận dạng này chưa được trình duyệt hỗ trợ.',
-          'network':'Nhận dạng giọng nói cần kết nối mạng ổn định. Hãy kiểm tra Internet rồi thử lại.'
-        };
-        $('status').textContent=messages[e.error]||('Không nhận dạng được giọng nói ('+e.error+').');
-      }
-    };
-    r.onnomatch=()=>{$('status').textContent='Chưa nhận diện rõ lời nói. Hãy nói lại chậm hơn hoặc thử dùng câu ngắn.';};
-    r.onend=()=>{
-      if(listening){
-        $('status').textContent='Micro tạm ngắt sau khoảng lặng. Đang tự kết nối lại…';
-        speechRestartTimer=setTimeout(()=>{
-          speechRestartTimer=null;
-          if(!listening)return;
-          try{r.start();}catch(e){listening=false;$('status').textContent='Không thể tiếp tục nhận dạng. Hãy nhấn micro để thử lại.';finishSpeechRecognition();}
-        },450);
+    }
+  }
+
+  // DỪNG GHI ÂM
+
+  function stopListening(shouldTranslate=true){
+
+    if(!listening)return;
+
+    listening=false;
+
+    translateAfterSpeechStop=shouldTranslate;
+
+    if(speechRestartTimer){
+      clearTimeout(speechRestartTimer);
+      speechRestartTimer=null;
+    }
+
+    if(speechTranslationTimer){
+      clearTimeout(speechTranslationTimer);
+      speechTranslationTimer=null;
+    }
+
+    $('status').textContent='Đang kết thúc nhận dạng giọng nói…';
+
+    try{
+
+      if(speechRecognition){
+        speechRecognition.stop();
       }else{
         finishSpeechRecognition();
       }
+
+    }catch(e){
+
+      finishSpeechRecognition();
+    }
+  }
+
+  // BẮT ĐẦU GHI ÂM
+
+  function listen(){
+
+    if(listening){
+      stopListening(true);
+      return;
+    }
+
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+    if(!SR){
+
+      $('status').textContent=
+        'Trình duyệt không hỗ trợ nhận dạng giọng nói. Bạn có thể nhập bằng bàn phím.';
+
+      return;
+    }
+
+    const r=new SR();
+
+    speechRecognition=r;
+
+    // Giữ lại nội dung đã ghi trong ô nhập, nhưng chỉ dịch phần nói mới.
+    speechFinalText=$('source-text').value.trim();
+
+    if(speechFinalText){
+      speechFinalText+=' ';
+    }
+
+    speechPendingText='';
+
+    translateAfterSpeechStop=false;
+
+    if(speechTranslationTimer){
+      clearTimeout(speechTranslationTimer);
+      speechTranslationTimer=null;
+    }
+
+    r.lang=direction==='staff'
+      ?'vi-VN'
+      :languages[$('language').value].locale;
+
+    r.continuous=true;
+    r.interimResults=true;
+    r.maxAlternatives=1;
+
+    r.onstart=()=>{
+
+      listening=true;
+
+      updateMicButton(true);
+
+      $('status').textContent=
+        'Đang nghe. Câu mới nhận dạng sẽ tự động được dịch và lưu vào lịch sử.';
     };
+
+    r.onresult=e=>{
+
+      let interim='';
+      let hasFinalResult=false;
+
+      for(let i=e.resultIndex;i<e.results.length;i++){
+
+        const part=e.results[i][0].transcript.trim();
+
+        if(!part)continue;
+
+        if(e.results[i].isFinal){
+
+          speechFinalText+=part+' ';
+          speechPendingText+=part+' ';
+
+          hasFinalResult=true;
+
+        }else{
+
+          interim+=part+' ';
+        }
+      }
+
+      $('source-text').value=
+        (speechFinalText+interim).trim();
+
+      if(hasFinalResult){
+
+        scheduleSpeechTranslation();
+
+      }else{
+
+        $('status').textContent=
+          'Đang nhận dạng lời nói… Bản dịch sẽ tự xuất hiện khi câu được nhận dạng hoàn chỉnh.';
+      }
+    };
+
+    r.onerror=e=>{
+
+      const fatal=[
+        'not-allowed',
+        'service-not-allowed',
+        'audio-capture',
+        'language-not-supported',
+        'network'
+      ];
+
+      if(fatal.includes(e.error)){
+
+        listening=false;
+
+        translateAfterSpeechStop=!!speechPendingText.trim();
+
+        if(speechRestartTimer){
+          clearTimeout(speechRestartTimer);
+          speechRestartTimer=null;
+        }
+
+        if(speechTranslationTimer){
+          clearTimeout(speechTranslationTimer);
+          speechTranslationTimer=null;
+        }
+
+        const messages={
+
+          'not-allowed':
+            'Micro chưa được cấp quyền. Hãy cho phép trình duyệt sử dụng micro.',
+
+          'service-not-allowed':
+            'Dịch vụ nhận dạng giọng nói không được trình duyệt cho phép.',
+
+          'audio-capture':
+            'Không tìm thấy micro hoặc micro đang bị ứng dụng khác chiếm dụng.',
+
+          'language-not-supported':
+            'Ngôn ngữ nhận dạng này chưa được trình duyệt hỗ trợ.',
+
+          'network':
+            'Nhận dạng giọng nói cần kết nối mạng ổn định. Hãy kiểm tra Internet rồi thử lại.'
+        };
+
+        $('status').textContent=
+          messages[e.error]||('Không nhận dạng được giọng nói ('+e.error+').');
+      }
+    };
+
+    r.onnomatch=()=>{
+
+      $('status').textContent=
+        'Chưa nhận diện rõ lời nói. Hãy nói lại chậm hơn hoặc thử dùng câu ngắn.';
+    };
+
+    r.onend=()=>{
+
+      if(listening){
+
+        $('status').textContent=
+          'Micro tạm ngắt sau khoảng lặng. Đang tự kết nối lại…';
+
+        speechRestartTimer=setTimeout(()=>{
+
+          speechRestartTimer=null;
+
+          if(!listening)return;
+
+          try{
+
+            r.start();
+
+          }catch(e){
+
+            listening=false;
+            translateAfterSpeechStop=!!speechPendingText.trim();
+
+            $('status').textContent=
+              'Không thể tiếp tục nhận dạng. Đang hoàn tất phần lời nói đã nhận được.';
+
+            finishSpeechRecognition();
+          }
+
+        },450);
+
+      }else{
+
+        finishSpeechRecognition();
+      }
+    };
+
     listening=true;
+
     updateMicButton(true);
+
     $('status').textContent='Đang khởi động micro…';
-    try{r.start();}catch(e){listening=false;updateMicButton(false);speechRecognition=null;$('status').textContent='Không thể khởi động micro. Hãy kiểm tra quyền truy cập micro hoặc nhập bằng bàn phím.';}
+
+    try{
+
+      r.start();
+
+    }catch(e){
+
+      listening=false;
+
+      updateMicButton(false);
+
+      speechRecognition=null;
+
+      $('status').textContent=
+        'Không thể khởi động micro. Hãy kiểm tra quyền truy cập micro hoặc nhập bằng bàn phím.';
+    }
   }
-  function reset(){ if(listening)stopListening(false);$('source-text').value='';$('category').value='all';if($('phrase-search'))$('phrase-search').value='';currentPhrase=null;answerChoice='';$('answer-note').textContent='Chưa ghi nhận câu trả lời.';document.querySelectorAll('[data-answer]').forEach(b=>b.classList.remove('chosen'));$('patient-screen').classList.remove('show');$('large-text').checked=false;$('patient-big').style.fontSize='23px';setDirection('staff');renderPhrases();}
-  $('staff-mode').addEventListener('click',()=>setDirection('staff'));$('patient-mode').addEventListener('click',()=>setDirection('patient'));
-  $('language').addEventListener('change',()=>{setDirection(direction);renderPhrases();});$('category').addEventListener('change',renderPhrases);$('phrase-search').addEventListener('input',renderPhrases);$('translate-btn').addEventListener('click',translate);$('clear-btn').addEventListener('click',()=>{if(listening)stopListening(false);$('source-text').value='';clearResult();});$('speak-btn').addEventListener('click',speak);$('mic-btn').addEventListener('click',listen);$('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentTranslation);$('status').textContent='Đã sao chép bản dịch.';}catch(e){$('status').textContent='Không thể truy cập clipboard trong ngữ cảnh hiện tại.';}});
-  $('patient-view-btn').addEventListener('click',()=>{$('patient-screen').classList.toggle('show');$('patient-big').textContent=currentTranslation||'Bản dịch sẽ xuất hiện ở đây.';});$('large-text').addEventListener('change',e=>{$('patient-big').style.fontSize=e.target.checked?'31px':'23px';});$('reset-btn').addEventListener('click',reset);
-  document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{answerChoice=b.dataset.answer;document.querySelectorAll('[data-answer]').forEach(x=>x.classList.toggle('chosen',x.dataset.answer===answerChoice));const labels={yes:'Có',no:'Không',unsure:'Không rõ'};$('answer-note').textContent='Câu trả lời mô phỏng: '+labels[answerChoice]+'. Cần ghi nhận theo quy trình chính thức của khoa.';$('status').textContent='Đã chọn câu trả lời mô phỏng; chưa có kết luận an toàn.';}));
-  renderPhrases();setDirection('staff');
-  // Deterministic browser simulation tests. Run with ?test=1.
+
+  // ĐẶT LẠI GIAO DIỆN
+
+  function reset(){
+
+    if(listening){
+      stopListening(false);
+    }
+
+    $('source-text').value='';
+
+    $('category').value='all';
+
+    if($('phrase-search')){
+      $('phrase-search').value='';
+    }
+
+    currentPhrase=null;
+    answerChoice='';
+
+    $('answer-note').textContent='Chưa ghi nhận câu trả lời.';
+
+    document.querySelectorAll('[data-answer]').forEach(b=>{
+      b.classList.remove('chosen');
+    });
+
+    $('patient-screen').classList.remove('show');
+
+    $('large-text').checked=false;
+
+    $('patient-big').style.fontSize='23px';
+
+    setDirection('staff');
+
+    renderPhrases();
+  }
+
+  // CÁC SỰ KIỆN
+
+  $('staff-mode').addEventListener('click',()=>{
+    setDirection('staff');
+  });
+
+  $('patient-mode').addEventListener('click',()=>{
+    setDirection('patient');
+  });
+
+  $('language').addEventListener('change',()=>{
+    setDirection(direction);
+    renderPhrases();
+  });
+
+  $('category').addEventListener('change',renderPhrases);
+
+  $('phrase-search').addEventListener('input',renderPhrases);
+
+  $('translate-btn').addEventListener('click',()=>{
+    translate();
+  });
+
+  $('clear-btn').addEventListener('click',()=>{
+
+    if(listening){
+      stopListening(false);
+    }
+
+    $('source-text').value='';
+
+    clearResult();
+  });
+
+  $('clear-history-btn').addEventListener('click',()=>{
+
+    clearConversationHistory();
+
+    $('status').textContent='Đã xóa lịch sử hội thoại.';
+  });
+
+  $('speak-btn').addEventListener('click',speak);
+
+  $('mic-btn').addEventListener('click',listen);
+
+  $('copy-btn').addEventListener('click',async()=>{
+
+    try{
+
+      await navigator.clipboard.writeText(currentTranslation);
+
+      $('status').textContent='Đã sao chép bản dịch.';
+
+    }catch(e){
+
+      $('status').textContent=
+        'Không thể truy cập clipboard trong ngữ cảnh hiện tại.';
+    }
+  });
+
+  $('patient-view-btn').addEventListener('click',()=>{
+
+    $('patient-screen').classList.toggle('show');
+
+    $('patient-big').textContent=
+      currentTranslation||'Bản dịch sẽ xuất hiện ở đây.';
+  });
+
+  $('large-text').addEventListener('change',e=>{
+
+    $('patient-big').style.fontSize=
+      e.target.checked?'31px':'23px';
+  });
+
+  $('reset-btn').addEventListener('click',reset);
+
+  document.querySelectorAll('[data-answer]').forEach(b=>{
+
+    b.addEventListener('click',()=>{
+
+      answerChoice=b.dataset.answer;
+
+      document.querySelectorAll('[data-answer]').forEach(x=>{
+        x.classList.toggle(
+          'chosen',
+          x.dataset.answer===answerChoice
+        );
+      });
+
+      const labels={
+        yes:'Có',
+        no:'Không',
+        unsure:'Không rõ'
+      };
+
+      $('answer-note').textContent=
+        'Câu trả lời mô phỏng: '+labels[answerChoice]+
+        '. Cần ghi nhận theo quy trình chính thức của khoa.';
+
+      $('status').textContent=
+        'Đã chọn câu trả lời mô phỏng; chưa có kết luận an toàn.';
+    });
+  });
+
+  // KHỞI TẠO ỨNG DỤNG
+
+  renderPhrases();
+
+  setDirection('staff');
+
+  // KIỂM THỬ MÔ PHỎNG
+  // Chạy bằng cách mở đường dẫn có thêm ?test=1
+
   if(new URLSearchParams(location.search).has('test')){
-    const results=[];const check=(name,fn)=>{try{fn();results.push('PASS  '+name);}catch(e){results.push('FAIL  '+name+' — '+e.message);}};
-    check('Câu hỏi tuổi Việt → Anh dùng bản dịch biên soạn',()=>{if(getVerifiedTranslation('Bạn bao nhiêu tuổi?','vi','en')!=='How old are you?')throw Error('bản dịch câu hỏi tuổi không đúng');});
-    check('Chuẩn hóa dấu câu và khoảng trắng',()=>{if(getVerifiedTranslation('  BẠN   BAO NHIÊU TUỔI ? ','vi','en')!=='How old are you?')throw Error('chuẩn hóa câu không đúng');});
-    check('Dịch ngược câu hỏi tuổi Anh → Việt',()=>{if(getVerifiedTranslation('How old are you?','en','vi')!=='Bạn bao nhiêu tuổi?')throw Error('dịch ngược không đúng');});
-    check('Hiển thị bộ câu giao tiếp ban đầu',()=>{if($('phrase-list').children.length!==phrases.length)throw Error('số câu không khớp');});
-    check('Lọc nhóm sàng lọc MRI',()=>{$('category').value='mri';renderPhrases();if($('phrase-list').children.length!==5)throw Error('số câu MRI không đúng');});
-    check('Chọn câu MRI và dịch sang tiếng Đức',()=>{choosePhrase('pacemaker');$('language').value='de';setDirection('staff');if(!translate())throw Error('không dịch được');if(!$('translated-text').textContent.includes('Herzschrittmacher'))throw Error('thiếu thuật ngữ Đức');});
-    check('Đổi chiều và dịch ngược từ tiếng Đức',()=>{setDirection('patient');$('source-text').value=phrases.find(p=>p.id==='pacemaker').tr.de;if(!translate())throw Error('không dịch ngược được');if($('translated-text').textContent!==phrases.find(p=>p.id==='pacemaker').vi)throw Error('bản dịch ngược sai');});
-    check('Câu tự do được chuyển tới bộ máy dịch trực tuyến',()=>{if(typeof translate!=='function')throw Error('thiếu hàm dịch');if(typeof fetch!=='function')throw Error('trình duyệt không có fetch');});
-    check('Câu trả lời sàng lọc không tự kết luận an toàn',()=>{document.querySelector('[data-answer="no"]').click();if(!$('answer-note').textContent.includes('Cần ghi nhận'))throw Error('thiếu nhắc xác minh');if(!$('status').textContent.includes('chưa có kết luận an toàn'))throw Error('đã kết luận an toàn');});
-    check('Xóa dữ liệu phiên mô phỏng',()=>{reset();if($('source-text').value!==''||currentTranslation!==''||$('patient-screen').classList.contains('show'))throw Error('reset chưa xóa trạng thái');});
-    const passed=results.filter(x=>x.startsWith('PASS')).length;const failed=results.length-passed;$('test-results').classList.add('show');$('test-results').textContent='KẾT QUẢ KIỂM THỬ MÔ PHỎNG: '+passed+'/'+results.length+' đạt\n'+results.join('\n');document.body.dataset.testResult=failed===0?'PASS':'FAIL';
+
+    (async()=>{
+
+      const results=[];
+
+      const check=(name,fn)=>{
+
+        try{
+
+          fn();
+
+          results.push('PASS  '+name);
+
+        }catch(e){
+
+          results.push('FAIL  '+name+' — '+e.message);
+        }
+      };
+
+      const checkAsync=async(name,fn)=>{
+
+        try{
+
+          await fn();
+
+          results.push('PASS  '+name);
+
+        }catch(e){
+
+          results.push('FAIL  '+name+' — '+e.message);
+        }
+      };
+
+      check(
+        'Câu hỏi tuổi Việt → Anh dùng bản dịch biên soạn',
+        ()=>{
+
+          if(
+            getVerifiedTranslation(
+              'Bạn bao nhiêu tuổi?',
+              'vi',
+              'en'
+            )!=='How old are you?'
+          ){
+            throw Error('bản dịch câu hỏi tuổi không đúng');
+          }
+        }
+      );
+
+      check(
+        'Chuẩn hóa dấu câu và khoảng trắng',
+        ()=>{
+
+          if(
+            getVerifiedTranslation(
+              '  BẠN   BAO NHIÊU TUỔI ? ',
+              'vi',
+              'en'
+            )!=='How old are you?'
+          ){
+            throw Error('chuẩn hóa câu không đúng');
+          }
+        }
+      );
+
+      check(
+        'Dịch ngược câu hỏi tuổi Anh → Việt',
+        ()=>{
+
+          if(
+            getVerifiedTranslation(
+              'How old are you?',
+              'en',
+              'vi'
+            )!=='Bạn bao nhiêu tuổi?'
+          ){
+            throw Error('dịch ngược không đúng');
+          }
+        }
+      );
+
+      check(
+        'Hiển thị bộ câu giao tiếp ban đầu',
+        ()=>{
+
+          if($('phrase-list').children.length!==phrases.length){
+            throw Error('số câu không khớp');
+          }
+        }
+      );
+
+      check(
+        'Lọc nhóm sàng lọc MRI',
+        ()=>{
+
+          $('category').value='mri';
+
+          renderPhrases();
+
+          if($('phrase-list').children.length!==5){
+            throw Error('số câu MRI không đúng');
+          }
+        }
+      );
+
+      await checkAsync(
+        'Chọn câu MRI và dịch sang tiếng Đức',
+        async()=>{
+
+          $('language').value='de';
+
+          setDirection('staff');
+
+          $('source-text').value=
+            phrases.find(p=>p.id==='pacemaker').vi;
+
+          const ok=await translate();
+
+          if(!ok)throw Error('không dịch được');
+
+          if(
+            !$('translated-text').textContent.includes('Herzschrittmacher')
+          ){
+            throw Error('thiếu thuật ngữ Đức');
+          }
+        }
+      );
+
+      await checkAsync(
+        'Đổi chiều và dịch ngược từ tiếng Đức',
+        async()=>{
+
+          setDirection('patient');
+
+          $('source-text').value=
+            phrases.find(p=>p.id==='pacemaker').tr.de;
+
+          const ok=await translate();
+
+          if(!ok)throw Error('không dịch ngược được');
+
+          if(
+            $('translated-text').textContent.trim()!==
+            phrases.find(p=>p.id==='pacemaker').vi
+          ){
+            throw Error('bản dịch ngược sai');
+          }
+        }
+      );
+
+      check(
+        'Tách các câu trong một lượt nhận dạng',
+        ()=>{
+
+          const parts=splitSpeechSentences(
+            'Good morning. What is your name?',
+            'en'
+          );
+
+          if(parts.length!==2){
+            throw Error('không tách được hai câu');
+          }
+        }
+      );
+
+      check(
+        'Bổ sung dấu kết câu',
+        ()=>{
+
+          if(
+            ensureSentencePunctuation('How are you','en')!=='How are you.'
+          ){
+            throw Error('không bổ sung được dấu chấm');
+          }
+        }
+      );
+
+      check(
+        'Lịch sử hội thoại có thể lưu từng lượt',
+        ()=>{
+
+          const before=
+            $('conversation-history').querySelectorAll('.conversation-item').length;
+
+          addConversationEntry(
+            'Xin chào',
+            'Hello',
+            'vi',
+            'en'
+          );
+
+          const after=
+            $('conversation-history').querySelectorAll('.conversation-item').length;
+
+          if(after!==before+1){
+            throw Error('không thêm được lịch sử');
+          }
+        }
+      );
+
+      check(
+        'Câu trả lời sàng lọc không tự kết luận an toàn',
+        ()=>{
+
+          document.querySelector('[data-answer="no"]').click();
+
+          if(!$('answer-note').textContent.includes('Cần ghi nhận')){
+            throw Error('thiếu nhắc xác minh');
+          }
+
+          if(!$('status').textContent.includes('chưa có kết luận an toàn')){
+            throw Error('đã kết luận an toàn');
+          }
+        }
+      );
+
+      const passed=results.filter(x=>x.startsWith('PASS')).length;
+      const failed=results.length-passed;
+
+      $('test-results').classList.add('show');
+
+      $('test-results').textContent=
+        'KẾT QUẢ KIỂM THỬ MÔ PHỎNG: '+
+        passed+'/'+results.length+' đạt\n'+
+        results.join('\n');
+
+      document.body.dataset.testResult=
+        failed===0?'PASS':'FAIL';
+
+      // Khôi phục giao diện sau khi kiểm thử.
+      reset();
+
+      clearConversationHistory();
+
+    })();
+
   }
+
 })();
 </script>
+
 <script>
-// Register the service worker when served from HTTPS or localhost.
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Service worker registration failed:', err));
+// Đăng ký Service Worker.
+if(
+  'serviceWorker' in navigator &&
+  (
+    location.protocol==='https:' ||
+    location.hostname==='localhost'
+  )
+){
+
+  window.addEventListener('load',()=>{
+
+    navigator.serviceWorker
+      .register('./sw.js')
+      .catch(err=>{
+        console.warn(
+          'Service worker registration failed:',
+          err
+        );
+      });
+
   });
 }
 </script>
+
 </body>
 </html>
