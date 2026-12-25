@@ -1,36 +1,244 @@
-✚
-Radiology Talk
-Giao tiếp bệnh nhân · Chẩn đoán hình ảnh
-BẢN CẬP NHẬT AN TOÀN · v0.6.1
-⚠ Bản thử nghiệm — không dùng thay thế phiên dịch y khoa
-Chỉ sử dụng câu có sẵn trong thư viện đã biên soạn. Câu tự do chưa có trong thư viện sẽ không được dịch tự động. Nội dung chưa được phiên dịch viên y khoa/người bản ngữ độc lập thẩm định; không dùng làm căn cứ duy nhất cho sàng lọc MRI, dị ứng thuốc cản quang, đồng thuận hoặc quyết định chuyên môn.
-Trao đổi với bệnh nhân
-Ngôn ngữ bệnh nhân
-        English · Tiếng AnhDeutsch · Tiếng ĐứcРусский · Tiếng Nga中文 · Tiếng Trung日本語 · Tiếng NhậtFrançais · Tiếng PhápEspañol · Tiếng Tây Ban Nha한국어 · Tiếng Hàn
-      
-Nhân viên → Bệnh nhân
-Bệnh nhân → Nhân viên
-Nội dung tiếng Việt
-Dịch nội dung
-🎙 Nhập bằng giọng nói
-Xóa
-BẢN DỊCH · ENGLISH
-Chưa có nội dung
-Bản dịch sẽ hiển thị tại đây.
-🔊 Đọc bản dịch
-Copy bản dịch
-Màn hình bệnh nhân
-Sẵn sàng. Chọn ngôn ngữ và nhập câu hoặc chọn câu mẫu.
-Chỉ các câu khớp chính xác với thư viện mới được dịch, đọc, sao chép hoặc đưa lên màn hình bệnh nhân. Câu chưa có trong thư viện sẽ bị chặn thay vì dùng dịch máy phổ thông. Không nhập thông tin định danh bệnh nhân.
-Câu giao tiếp nhanh CT / MRI
-Tất cả nhóm câuSàng lọc MRICT & thuốc cản quangTrong lúc chụpSau khi chụp
-⚠ Câu hỏi sàng lọc an toàn
-Ứng dụng chỉ hỗ trợ trình bày câu hỏi. Phải đối chiếu câu trả lời với phiếu sàng lọc và quy trình chính thức của khoa. Câu trả lời “Không” không tự động đồng nghĩa bệnh nhân đủ điều kiện chụp.
-Có
-Không
-Không rõ
-Chưa ghi nhận câu trả lời.
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#163653">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Radiology Talk 0.6.1 — Giao tiếp y khoa đa ngôn ngữ</title>
+<style>
+:root{--navy:#163653;--blue:#24628c;--blue2:#eaf3f9;--ink:#172b3b;--muted:#647687;--line:#dce5eb;--bg:#f3f6f8;--white:#fff;--green:#17734d;--greenbg:#eaf6ef;--amber:#87500b;--amberbg:#fff4df;--red:#9a3d35;--shadow:0 12px 34px rgba(20,51,76,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.45}button,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1160px;margin:0 auto;padding:22px 20px 42px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{height:48px;width:48px;border-radius:15px;background:var(--navy);color:white;display:grid;place-items:center;font-size:23px;box-shadow:var(--shadow)}h1{font-size:22px;margin:0;color:var(--navy);letter-spacing:-.3px}.subtitle{color:var(--muted);font-size:13px;margin-top:2px}.version{border:1px solid var(--line);background:#fff;border-radius:999px;color:var(--muted);padding:7px 11px;font-size:12px}.notice{background:var(--amberbg);border:1px solid #f1dcae;color:#704510;border-radius:13px;padding:12px 14px;font-size:13px;margin-bottom:16px}.notice strong{display:block;margin-bottom:3px}.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:16px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.card h2{font-size:16px;color:var(--navy);margin:0 0 13px}.field-label{font-size:12px;font-weight:700;color:#53697a;display:block;margin-bottom:6px}.select,.textarea{width:100%;border:1px solid #ccd9e2;border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.select:focus,.textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,98,140,.12)}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.lang{margin-bottom:14px}.segmented{display:flex;background:#edf2f6;padding:4px;border-radius:12px;margin:10px 0 15px}.segmented button{border:0;background:transparent;padding:10px 8px;border-radius:9px;flex:1;color:#566b7b;font-weight:650;font-size:13px}.segmented button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(15,45,68,.10)}.textarea{min-height:110px;resize:vertical;font-size:15px;line-height:1.55}.btn{border:0;border-radius:11px;padding:11px 14px;background:var(--blue);color:white;font-weight:650;font-size:13px;min-height:42px}.btn:hover{filter:brightness(.97)}.btn.secondary{background:#eaf1f6;color:var(--navy)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.result{border:1px solid #d6e4ed;border-radius:13px;background:#f7fbfd;padding:14px;min-height:130px;margin-top:11px}.result-head{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:8px}.translated{font-size:19px;font-weight:600;color:#153c59;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.backtranslation{font-size:13px;color:#667a8b;border-top:1px solid #e1eaf0;margin-top:10px;padding-top:9px}.status{font-size:12px;color:var(--muted);margin-top:8px;min-height:18px}.phrase-tools{display:flex;gap:8px;margin-bottom:10px}.phrase-tools>*{flex:1}.phrase-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.phrase{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 11px;text-align:left;color:#263f52;font-size:13px;line-height:1.35;min-height:62px}.phrase:hover,.phrase.selected{border-color:#7ba9c8;background:#f0f7fb}.phrase small{display:block;color:#7b8c98;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}.categorybar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.cat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 10px;font-size:11px;color:#526879}.cat.active{background:var(--navy);border-color:var(--navy);color:#fff}.safety{margin-top:14px;border:1px solid #f0dfbd;background:#fffaf0;border-radius:13px;padding:12px}.safety h3{font-size:13px;margin:0 0 4px;color:#75450e}.safety p{font-size:12px;color:#755d39;margin:0}.answers{display:flex;gap:7px;margin-top:10px}.answers button{flex:1;background:white;border:1px solid #e8d5b2;border-radius:9px;color:#73521f;padding:8px 4px;font-size:12px}.answers button.chosen{background:#f5e7c9;border-color:#ba9146;font-weight:700}.answer-note{font-size:11px;color:#856a3e;margin-top:8px;min-height:16px}.mode-card{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.toggleline{display:flex;align-items:center;gap:8px;font-size:12px;color:#53697a}.toggleline input{accent-color:var(--blue);width:17px;height:17px}.patient-screen{margin-top:12px;border-radius:14px;background:var(--navy);color:#fff;padding:15px;display:none}.patient-screen.show{display:block}.patient-screen .small{font-size:11px;opacity:.7;margin-bottom:5px}.patient-screen .big{font-size:23px;font-weight:700;line-height:1.4}.patient-screen .patient-answer{display:flex;gap:8px;margin-top:13px}.patient-screen .patient-answer button{flex:1;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:9px;color:white;padding:10px 5px}.fineprint{font-size:11px;color:#7b8a95;margin-top:14px}.footer{font-size:11px;color:#82919c;text-align:center;margin-top:20px}.test-results{display:none;margin:14px 0;padding:12px;background:#ecf8ef;border:1px solid #abd7b6;border-radius:12px;color:#185c35;font:12px ui-monospace,monospace;white-space:pre-wrap}.test-results.show{display:block}
+@media(max-width:800px){.app{padding:14px 12px 32px}.layout{grid-template-columns:1fr}.topbar{align-items:flex-start}.card{padding:15px}.phrase-list{grid-template-columns:1fr}.version{font-size:10px}.translated{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo" aria-hidden="true">✚</div><div><h1>Radiology Talk</h1><div class="subtitle">Giao tiếp bệnh nhân · Chẩn đoán hình ảnh</div></div></div>
+    <div class="version">BẢN CẬP NHẬT AN TOÀN · v0.6.1</div>
+  </header>
+  <div class="notice"><strong>⚠ Bản thử nghiệm — không dùng thay thế phiên dịch y khoa</strong>Chỉ sử dụng câu có sẵn trong thư viện đã biên soạn. Câu tự do chưa có trong thư viện sẽ không được dịch tự động. Nội dung chưa được phiên dịch viên y khoa/người bản ngữ độc lập thẩm định; không dùng làm căn cứ duy nhất cho sàng lọc MRI, dị ứng thuốc cản quang, đồng thuận hoặc quyết định chuyên môn.</div>
+  <div id="test-results" class="test-results" aria-live="polite"></div>
+  <main class="layout">
+    <section class="card" aria-label="Công cụ dịch">
+      <h2>Trao đổi với bệnh nhân</h2>
+      <div class="lang"><label class="field-label" for="language">Ngôn ngữ bệnh nhân</label><select id="language" class="select">
+        <option value="en">English · Tiếng Anh</option><option value="de">Deutsch · Tiếng Đức</option><option value="ru">Русский · Tiếng Nga</option><option value="zh">中文 · Tiếng Trung</option><option value="ja">日本語 · Tiếng Nhật</option><option value="fr">Français · Tiếng Pháp</option><option value="es">Español · Tiếng Tây Ban Nha</option><option value="ko">한국어 · Tiếng Hàn</option>
+      </select></div>
+      <div class="segmented" role="group" aria-label="Chiều dịch"><button id="staff-mode" class="active" type="button">Nhân viên → Bệnh nhân</button><button id="patient-mode" type="button">Bệnh nhân → Nhân viên</button></div>
+      <label class="field-label" id="input-label" for="source-text">Nội dung tiếng Việt</label>
+      <textarea id="source-text" class="textarea" placeholder="Nhập câu cần trao đổi với bệnh nhân..." spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="translate-btn" class="btn" type="button">Dịch nội dung</button>
+        <button id="mic-btn" class="btn secondary" type="button">🎙 Nhập bằng giọng nói</button>
+        <button id="clear-btn" class="btn ghost" type="button">Xóa</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="result-head"><span id="result-label">BẢN DỊCH · ENGLISH</span><span id="result-state">Chưa có nội dung</span></div>
+        <div id="translated-text" class="translated">Bản dịch sẽ hiển thị tại đây.</div>
+        <div id="backtranslation" class="backtranslation" hidden></div>
+      </div>
+      <div class="actions">
+        <button id="speak-btn" class="btn green" type="button" disabled>🔊 Đọc bản dịch</button>
+        <button id="copy-btn" class="btn secondary" type="button" disabled>Copy bản dịch</button>
+        <button id="patient-view-btn" class="btn ghost" type="button" disabled>Màn hình bệnh nhân</button>
+      </div>
+      <div id="status" class="status" aria-live="polite">Sẵn sàng. Chọn ngôn ngữ và nhập câu hoặc chọn câu mẫu.</div>
+      <div id="patient-screen" class="patient-screen"><div class="small">NỘI DUNG HIỂN THỊ CHO BỆNH NHÂN</div><div id="patient-big" class="big">Bản dịch sẽ xuất hiện ở đây.</div><div class="patient-answer"><button type="button" data-answer="yes">Có / Yes</button><button type="button" data-answer="no">Không / No</button><button type="button" data-answer="unsure">Không chắc</button></div><div class="small" style="margin-top:8px">Các lựa chọn chỉ là câu trả lời trong phiên mô phỏng, không tự xác nhận an toàn.</div></div>
+      <div class="fineprint">Chỉ các câu khớp chính xác với thư viện mới được dịch, đọc, sao chép hoặc đưa lên màn hình bệnh nhân. Câu chưa có trong thư viện sẽ bị chặn thay vì dùng dịch máy phổ thông. Không nhập thông tin định danh bệnh nhân.</div>
+    </section>
+    <section class="card" aria-label="Câu giao tiếp nhanh">
+      <h2>Câu giao tiếp nhanh CT / MRI</h2>
+      <div class="phrase-tools"><select id="category" class="select" aria-label="Nhóm câu"><option value="all">Tất cả nhóm câu</option><option value="mri">Sàng lọc MRI</option><option value="ct">CT & thuốc cản quang</option><option value="scan">Trong lúc chụp</option><option value="after">Sau khi chụp</option></select></div>
+      <div id="phrase-list" class="phrase-list"></div>
+      <div class="safety"><h3>⚠ Câu hỏi sàng lọc an toàn</h3><p>Ứng dụng chỉ hỗ trợ trình bày câu hỏi. Phải đối chiếu câu trả lời với phiếu sàng lọc và quy trình chính thức của khoa. Câu trả lời “Không” không tự động đồng nghĩa bệnh nhân đủ điều kiện chụp.</p><div class="answers"><button type="button" data-answer="yes">Có</button><button type="button" data-answer="no">Không</button><button type="button" data-answer="unsure">Không rõ</button></div><div id="answer-note" class="answer-note">Chưa ghi nhận câu trả lời.</div></div>
+      <div class="mode-card"><label class="toggleline"><input id="large-text" type="checkbox"> Chữ lớn cho bệnh nhân</label><button id="reset-btn" type="button" class="btn ghost">Đặt lại</button></div>
+    </section>
+  </main>
+  <div class="footer">Radiology Talk v0.6.1 · Thư viện câu mẫu có kiểm soát · Không phải thiết bị y tế đã được chứng nhận</div>
+</div>
+<script>
+(() => {
+  const languages = {
+    en:{label:'ENGLISH',locale:'en-US'}, de:{label:'DEUTSCH',locale:'de-DE'}, ru:{label:'РУССКИЙ',locale:'ru-RU'}, zh:{label:'中文',locale:'zh-CN'}, ja:{label:'日本語',locale:'ja-JP'}, fr:{label:'FRANÇAIS',locale:'fr-FR'}, es:{label:'ESPAÑOL',locale:'es-ES'}, ko:{label:'한국어',locale:'ko-KR'}
+  };
+  const phrases = [
+    {id:'hello',cat:'mri',title:'Giới thiệu',vi:'Xin chào. Tôi là nhân viên khoa Chẩn đoán hình ảnh.',tr:{en:'Hello. I am a member of the medical imaging team.',de:'Guten Tag. Ich gehöre zum Team der Radiologie.',ru:'Здравствуйте. Я сотрудник отделения лучевой диагностики.',zh:'您好，我是医学影像科的工作人员。',ja:'こんにちは。私は画像診断部門のスタッフです。',fr:'Bonjour. Je fais partie de l’équipe d’imagerie médicale.',es:'Hola. Formo parte del equipo de diagnóstico por imágenes.',ko:'안녕하세요. 영상의학과 직원입니다.'}},
+    {id:'pacemaker',cat:'mri',title:'Thiết bị cấy ghép',safety:true,vi:'Bạn có máy tạo nhịp tim hoặc thiết bị điện tử cấy ghép trong cơ thể không?',tr:{en:'Do you have a pacemaker or any other implanted electronic device?',de:'Haben Sie einen Herzschrittmacher oder ein anderes implantiertes elektronisches Gerät?',ru:'У вас есть кардиостимулятор или другое имплантированное электронное устройство?',zh:'您是否植入了心脏起搏器或其他电子医疗设备？',ja:'心臓ペースメーカー、またはその他の電子植込み型医療機器はありますか？',fr:'Avez-vous un stimulateur cardiaque ou un autre dispositif électronique implanté ?',es:'¿Tiene un marcapasos u otro dispositivo electrónico implantado?',ko:'심장박동기 또는 다른 삽입형 전자 의료기기가 있습니까?'}},
+    {id:'metal',cat:'mri',title:'Dị vật kim loại',safety:true,vi:'Bạn có dị vật kim loại hoặc vật liệu cấy ghép trong cơ thể không?',tr:{en:'Do you have any metal fragments or implants in your body?',de:'Haben Sie Metallfragmente oder Implantate in Ihrem Körper?',ru:'Есть ли в вашем теле металлические инородные тела или имплантаты?',zh:'您的体内是否有金属异物或植入物？',ja:'体内に金属片や金属製のインプラントはありますか？',fr:'Avez-vous des fragments métalliques ou des implants dans votre corps ?',es:'¿Tiene fragmentos metálicos o implantes en el cuerpo?',ko:'몸 안에 금속 이물질이나 삽입물이 있습니까?'}},
+    {id:'eye',cat:'mri',title:'Dị vật kim loại ở mắt',safety:true,vi:'Bạn đã từng bị mảnh kim loại bắn vào mắt hoặc hiện có dị vật kim loại trong mắt chưa?',tr:{en:'Have you ever had a metal fragment enter your eye, or do you currently have a metal foreign body in your eye?',de:'Ist Ihnen jemals ein Metallsplitter ins Auge gelangt, oder befindet sich derzeit ein metallischer Fremdkörper in Ihrem Auge?',ru:'Попадал ли вам когда-либо металлический осколок в глаз или есть ли сейчас в глазу металлическое инородное тело?',zh:'您是否曾有金属碎片进入眼睛，或目前眼内有金属异物？',ja:'金属片が目に入ったことがありますか。また、現在、目の中に金属の異物がありますか？',fr:'Un fragment métallique est-il déjà entré dans votre œil, ou avez-vous actuellement un corps étranger métallique dans l’œil ?',es:'¿Alguna vez le ha entrado un fragmento metálico en el ojo, o tiene actualmente un cuerpo extraño metálico en el ojo?',ko:'금속 조각이 눈에 들어간 적이 있거나, 현재 눈 안에 금속 이물질이 있습니까?'}},
+    {id:'pregnancy',cat:'mri',title:'Thai kỳ',safety:true,vi:'Bạn có đang mang thai hoặc có khả năng mang thai không?',tr:{en:'Are you pregnant, or is there a possibility that you may be pregnant?',de:'Sind Sie schwanger oder besteht die Möglichkeit, dass Sie schwanger sind?',ru:'Вы беременны или есть ли вероятность беременности?',zh:'您是否怀孕，或有怀孕的可能？',ja:'妊娠中ですか、または妊娠の可能性がありますか？',fr:'Êtes-vous enceinte ou pourriez-vous l’être ?',es:'¿Está embarazada o existe la posibilidad de que lo esté?',ko:'임신 중이거나 임신 가능성이 있습니까?'}},
+    {id:'contrast',cat:'ct',title:'Phản ứng thuốc cản quang',safety:true,vi:'Trước đây, bạn đã từng có phản ứng bất lợi sau khi sử dụng thuốc cản quang chưa?',tr:{en:'Have you ever had an adverse reaction after receiving contrast media?',de:'Hatten Sie schon einmal eine unerwünschte Reaktion nach der Gabe eines Kontrastmittels?',ru:'Была ли у вас когда-либо нежелательная реакция после введения контрастного препарата?',zh:'您以前使用造影剂后是否出现过不良反应？',ja:'以前、造影剤の使用後に副作用が出たことがありますか？',fr:'Avez-vous déjà présenté une réaction indésirable après l’administration d’un produit de contraste ?',es:'¿Ha tenido alguna reacción adversa después de recibir un medio de contraste?',ko:'이전에 조영제를 투여받은 후 이상 반응이 있었습니까?'}},
+    {id:'kidney',cat:'ct',title:'Bệnh thận / lọc máu',safety:true,vi:'Bạn có bệnh thận hoặc đang được điều trị lọc máu không?',tr:{en:'Do you have kidney disease or are you receiving dialysis?',de:'Haben Sie eine Nierenerkrankung oder erhalten Sie eine Dialyse?',ru:'Есть ли у вас заболевание почек или проходите ли вы диализ?',zh:'您是否患有肾脏疾病或正在接受透析？',ja:'腎臓の病気がありますか、または透析を受けていますか？',fr:'Avez-vous une maladie rénale ou êtes-vous sous dialyse ?',es:'¿Tiene una enfermedad renal o recibe diálisis?',ko:'신장 질환이 있거나 투석을 받고 계십니까?'}},
+    {id:'metformin',cat:'ct',title:'Thuốc metformin',safety:true,vi:'Bạn có đang dùng thuốc metformin điều trị đái tháo đường không?',tr:{en:'Are you currently taking metformin for diabetes?',de:'Nehmen Sie derzeit Metformin zur Behandlung von Diabetes ein?',ru:'Принимаете ли вы сейчас метформин для лечения диабета?',zh:'您目前是否正在服用二甲双胍治疗糖尿病？',ja:'糖尿病の治療薬としてメトホルミンを現在服用していますか？',fr:'Prenez-vous actuellement de la metformine pour traiter le diabète ?',es:'¿Está tomando actualmente metformina para tratar la diabetes?',ko:'당뇨병 치료를 위해 현재 메트포르민을 복용하고 계십니까?'}},
+    {id:'still',cat:'scan',title:'Nằm yên',vi:'Vui lòng nằm yên và không cử động trong khi chụp.',tr:{en:'Please lie still during the scan.',de:'Bitte liegen Sie während der Untersuchung still.',ru:'Пожалуйста, не двигайтесь во время исследования.',zh:'检查过程中请保持静止，不要移动。',ja:'検査中は動かず、じっと横になっていてください。',fr:'Veuillez rester allongé(e) sans bouger pendant l’examen.',es:'Por favor, permanezca tumbado/a y no se mueva durante el estudio.',ko:'검사 중에는 움직이지 말고 가만히 누워 계십시오.'}},
+    {id:'inhale',cat:'scan',title:'Hít vào và nín thở',vi:'Hít vào thật sâu và nín thở cho đến khi tôi yêu cầu thở ra.',tr:{en:'Take a deep breath in and hold it until I tell you to breathe out.',de:'Atmen Sie tief ein und halten Sie den Atem an, bis ich Ihnen sage, dass Sie ausatmen sollen.',ru:'Сделайте глубокий вдох и задержите дыхание, пока я не попрошу вас выдохнуть.',zh:'请深吸一口气，并屏住呼吸，直到我让您呼气。',ja:'深く息を吸い、私が息を吐くように伝えるまで、そのまま息を止めてください。',fr:'Inspirez profondément et retenez votre souffle jusqu’à ce que je vous dise d’expirer.',es:'Inspire profundamente y contenga la respiración hasta que le indique que exhale.',ko:'깊게 숨을 들이마신 다음, 제가 내쉬라고 말씀드릴 때까지 숨을 참아 주세요.'}},
+    {id:'inhale-only',cat:'scan',title:'Hít vào',vi:'Hít vào.',tr:{en:'Breathe in.',de:'Atmen Sie ein.',ru:'Вдохните.',zh:'吸气。',ja:'息を吸ってください。',fr:'Inspirez.',es:'Inspire.',ko:'숨을 들이마시세요.'}},
+    {id:'deep-inhale',cat:'scan',title:'Hít sâu vào',vi:'Hít sâu vào.',tr:{en:'Take a deep breath in.',de:'Atmen Sie tief ein.',ru:'Сделайте глубокий вдох.',zh:'请深吸一口气。',ja:'深く息を吸ってください。',fr:'Inspirez profondément.',es:'Inspire profundamente.',ko:'깊게 숨을 들이마시세요.'}},
+    {id:'exhale',cat:'scan',title:'Thở ra',vi:'Thở ra.',tr:{en:'Breathe out.',de:'Atmen Sie aus.',ru:'Выдохните.',zh:'呼气。',ja:'息を吐いてください。',fr:'Expirez.',es:'Exhale.',ko:'숨을 내쉬세요.'}},
+    {id:'hold-breath',cat:'scan',title:'Nín thở',vi:'Nín thở.',tr:{en:'Hold your breath.',de:'Halten Sie den Atem an.',ru:'Задержите дыхание.',zh:'请屏住呼吸。',ja:'息を止めてください。',fr:'Retenez votre respiration.',es:'Contenga la respiración.',ko:'숨을 참으세요.'}},
+    {id:'breathe',cat:'scan',title:'Thở bình thường',vi:'Bạn có thể thở bình thường.',tr:{en:'You can breathe normally.',de:'Sie können normal weiteratmen.',ru:'Теперь дышите нормально.',zh:'现在可以正常呼吸。',ja:'普段どおりに呼吸してください。',fr:'Vous pouvez respirer normalement.',es:'Puede respirar normalmente.',ko:'이제 평소처럼 호흡하셔도 됩니다.'}},
+    {id:'discomfort',cat:'scan',title:'Báo khi khó chịu',vi:'Nếu cảm thấy khó chịu hoặc khó thở, hãy báo cho chúng tôi ngay lập tức.',tr:{en:'If you feel unwell or have difficulty breathing, tell us immediately.',de:'Wenn Sie sich unwohl fühlen oder Atemnot haben, informieren Sie uns bitte sofort.',ru:'Если вы почувствуете недомогание или затруднение дыхания, немедленно сообщите нам.',zh:'如果您感到不适或呼吸困难，请立即告知我们。',ja:'気分が悪くなったり、息苦しさを感じたりした場合は、すぐにお知らせください。',fr:'Si vous vous sentez mal ou avez des difficultés à respirer, prévenez-nous immédiatement.',es:'Si se encuentra mal o tiene dificultad para respirar, avísenos de inmediato.',ko:'몸이 불편하거나 호흡 곤란이 있으면 즉시 알려 주십시오.'}},
+    {id:'finished',cat:'after',title:'Kết thúc chụp',vi:'Quá trình chụp đã kết thúc. Vui lòng chờ nhân viên hướng dẫn trước khi rời đi.',tr:{en:'The scan is complete. Please wait for a staff member to guide you before leaving.',de:'Die Untersuchung ist beendet. Bitte warten Sie auf die Anweisungen des Personals, bevor Sie gehen.',ru:'Исследование завершено. Пожалуйста, дождитесь указаний персонала, прежде чем уйти.',zh:'检查已结束。离开前请等待工作人员的指引。',ja:'検査は終了しました。退出する前にスタッフの案内をお待ちください。',fr:'L’examen est terminé. Veuillez attendre les instructions du personnel avant de partir.',es:'El estudio ha terminado. Espere las indicaciones del personal antes de marcharse.',ko:'검사가 끝났습니다. 퇴실하기 전에 직원의 안내를 기다려 주세요.'}}
+  ];
+  const $ = id => document.getElementById(id);
+  let direction = 'staff'; let currentPhrase = null; let currentTranslation = ''; let answerChoice = '';
+  const catNames = {mri:'Sàng lọc MRI',ct:'CT & thuốc cản quang',scan:'Trong lúc chụp',after:'Sau khi chụp'};
+  // Các câu giao tiếp phổ biến đã được biên soạn thủ công. Ưu tiên các câu này
+  // trước dịch máy để tránh bản dịch sai nghiêm trọng với câu hỏi y khoa cơ bản.
+  // Chuẩn hóa thống nhất cho văn bản gõ, nhận dạng giọng nói và tra cứu câu mẫu.
+  function normalizePhrase(value){
+    return String(value||'').normalize('NFC').toLocaleLowerCase()
+      .replace(/[\u200b-\u200f\uFEFF]/g,'')
+      .replace(/[“”„‟"'’‘`´]/g,'')
+      .replace(/[.,!?;:。！？、，；：…()[\]{}<>]/g,' ')
+      .replace(/[\s\u00a0]+/g,' ').trim();
+  }
+  const verifiedPhrases = {
+    'vi>en': {
+      'bạn bao nhiêu tuổi':'How old are you?', 'bạn bao nhiêu tuổi vậy':'How old are you?',
+      'ông bà bao nhiêu tuổi':'How old are you?', 'bạn đã từng phẫu thuật chưa':'Have you ever had surgery?',
+      'bạn đã từng phẫu thuật lần nào chưa':'Have you ever had surgery?', 'bạn có đang mang thai không':'Are you pregnant?',
+      'bạn có đang mang thai':'Are you pregnant?', 'bạn bị đau ở vị trí nào':'Where does it hurt?',
+      'bạn đau ở đâu':'Where does it hurt?', 'bạn bị đau bao lâu rồi':'How long have you been in pain?',
+      'bạn có dị ứng thuốc không':'Do you have any medication allergies?',
+      'bạn có dị ứng với thuốc cản quang không':'Are you allergic to contrast media?',
+      'bạn có máy tạo nhịp tim không':'Do you have a pacemaker?', 'bạn có sợ không gian kín không':'Are you claustrophobic?',
+      'vui lòng nằm yên':'Please lie still.', 'vui lòng nín thở':'Hold your breath.',
+      'hít vào':'Breathe in.', 'hít sâu vào':'Take a deep breath in.', 'thở ra':'Breathe out.',
+      'nín thở':'Hold your breath.', 'thở bình thường':'You can breathe normally.',
+      'bạn có thể thở bình thường':'You can breathe normally.', 'bạn có hiểu tôi nói không':'Do you understand me?',
+      'tại sao bạn bị đau':'Why are you in pain?'
+    },
+    'en>vi': {
+      'how old are you':'Bạn bao nhiêu tuổi?', 'have you ever had surgery':'Bạn đã từng phẫu thuật chưa?',
+      'are you pregnant':'Bạn có đang mang thai không?', 'where does it hurt':'Bạn bị đau ở vị trí nào?',
+      'why are you in pain':'Tại sao bạn bị đau?', 'how long have you been in pain':'Bạn bị đau bao lâu rồi?',
+      'do you have any medication allergies':'Bạn có dị ứng thuốc không?',
+      'are you allergic to contrast media':'Bạn có dị ứng với thuốc cản quang không?',
+      'do you have a pacemaker':'Bạn có máy tạo nhịp tim không?', 'are you claustrophobic':'Bạn có sợ không gian kín không?',
+      'please lie still':'Vui lòng nằm yên.', 'please hold your breath':'Vui lòng nín thở.',
+      'hold your breath':'Nín thở.', 'breathe in':'Hít vào.', 'take a deep breath in':'Hít sâu vào.',
+      'breathe out':'Thở ra.', 'you can breathe normally':'Bạn có thể thở bình thường.'
+    }
+  };
+  function getVerifiedTranslation(text,source,target){
+    const key=source+'>'+target;
+    const dictionary=verifiedPhrases[key];
+    const direct=dictionary ? (dictionary[normalizePhrase(text)] || '') : '';
+    if(direct) return direct;
+    // Mọi câu mẫu biên soạn trong thư viện đều được tra cứu chính xác hai chiều,
+    // áp dụng đồng nhất cho cả 8 ngôn ngữ, không phụ thuộc dấu câu/hoa thường.
+    for(const p of phrases){
+      if(source==='vi' && target!=='vi' && normalizePhrase(p.vi)===normalizePhrase(text) && p.tr[target]) return p.tr[target];
+      if(source!=='vi' && target==='vi' && p.tr[source] && normalizePhrase(p.tr[source])===normalizePhrase(text)) return p.vi;
+    }
+    return '';
+  }
+  function setDirection(next){direction=next;$('staff-mode').classList.toggle('active',next==='staff');$('patient-mode').classList.toggle('active',next==='patient');$('input-label').textContent=next==='staff'?'Nội dung tiếng Việt':'Nội dung '+languages[$('language').value].label;$('source-text').placeholder=next==='staff'?'Nhập câu tiếng Việt cần trao đổi...':'Nhập câu bệnh nhân nói bằng '+languages[$('language').value].label+'...';$('result-label').textContent='BẢN DỊCH · '+(next==='staff'?languages[$('language').value].label:'TIẾNG VIỆT');clearResult();}
+  function clearResult(){currentTranslation='';$('translated-text').textContent='Bản dịch sẽ hiển thị tại đây.';$('backtranslation').hidden=true;$('result-state').textContent='Chưa có nội dung';$('speak-btn').disabled=true;$('copy-btn').disabled=true;$('patient-view-btn').disabled=true;$('patient-screen').classList.remove('show');$('patient-big').textContent='Chưa có bản dịch đã khớp thư viện.';$('status').textContent='Sẵn sàng.';}
+  function renderPhrases(){const cat=$('category').value;const list=phrases.filter(p=>cat==='all'||p.cat===cat);$('phrase-list').innerHTML='';list.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='phrase'+(currentPhrase===p.id?' selected':'');b.dataset.id=p.id;b.innerHTML='<small>'+catNames[p.cat]+(p.safety?' · SÀNG LỌC':'')+'</small>'+escapeHtml(p.title)+'<br><span>'+escapeHtml(p.vi)+'</span>';b.addEventListener('click',()=>choosePhrase(p.id));$('phrase-list').appendChild(b);});}
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function choosePhrase(id){const p=phrases.find(x=>x.id===id);if(!p)return;currentPhrase=id;setDirection('staff');$('source-text').value=p.vi;renderPhrases();translate();}
+  function findPhraseByText(text,lang){
+    const t=normalizePhrase(text);
+    return phrases.find(p=>p.tr[lang] && normalizePhrase(p.tr[lang])===t) || null;
+  }
+  let translationRequestId=0;
+  async function translate(){
+    const text=$('source-text').value.trim();
+    if(!text){$('status').textContent='Hãy nhập câu hoặc nói vào micro trước.';return false;}
+    const requestId=++translationRequestId;
+    const lang=$('language').value;
+    const source=direction==='staff'?'vi':lang;
+    const target=direction==='staff'?lang:'vi';
+    const p=direction==='staff'
+      ? phrases.find(x=>normalizePhrase(x.vi)===normalizePhrase(text))||null
+      : findPhraseByText(text,lang);
+    const verified=getVerifiedTranslation(text,source,target);
+    $('translate-btn').disabled=true;
+    try{
+      if(!verified){
+        if(requestId!==translationRequestId)return false;
+        currentPhrase=null;currentTranslation='';
+        $('translated-text').textContent='Câu này chưa có trong thư viện bản dịch đã biên soạn. Radiology Talk không tự dịch đoán câu tự do để tránh truyền đạt sai cho bệnh nhân.';
+        $('result-state').textContent='Không có bản dịch đã kiểm tra';
+        $('speak-btn').disabled=true;$('copy-btn').disabled=true;$('patient-view-btn').disabled=true;
+        $('backtranslation').hidden=false;
+        $('backtranslation').textContent='Không sử dụng dịch máy phổ thông cho câu này. Hãy chọn câu mẫu tương ứng hoặc nhờ người phiên dịch / nhân viên có năng lực ngôn ngữ xác nhận nội dung.';
+        $('patient-screen').classList.remove('show');
+        $('patient-big').textContent='Chưa có bản dịch đã kiểm tra.';
+        $('status').textContent='Đã chặn câu chưa có trong thư viện. Không đọc hoặc hiển thị câu này cho bệnh nhân.';
+        renderPhrases();
+        return false;
+      }
+      if(requestId!==translationRequestId)return false;
+      currentPhrase=p?p.id:null;currentTranslation=verified;
+      $('translated-text').textContent=verified;
+      $('result-state').textContent='Khớp câu trong thư viện';
+      $('speak-btn').disabled=false;$('copy-btn').disabled=false;$('patient-view-btn').disabled=false;
+      $('backtranslation').hidden=false;
+      $('backtranslation').textContent='Bản dịch khớp chính xác với câu đã biên soạn trong thư viện Radiology Talk. Nội dung vẫn cần được khoa và người có chuyên môn ngôn ngữ y khoa thẩm định trước khi sử dụng thường quy.';
+      $('patient-big').textContent=verified;
+      $('status').textContent='Đã tìm thấy câu trong thư viện. Có thể nghe lại hoặc mở màn hình bệnh nhân.';
+      renderPhrases();return true;
+    }catch(e){
+      if(requestId!==translationRequestId)return false;
+      currentTranslation='';$('translated-text').textContent='Không thể xác định bản dịch đã kiểm tra. Vui lòng chọn câu mẫu trong thư viện.';
+      $('result-state').textContent='Không có bản dịch';$('speak-btn').disabled=true;$('copy-btn').disabled=true;$('patient-view-btn').disabled=true;$('backtranslation').hidden=true;
+      $('status').textContent='Đã dừng dịch để tránh hiển thị nội dung không chắc chắn.';$('patient-big').textContent='Chưa có bản dịch đã kiểm tra.';return false;
+    }finally{if(requestId===translationRequestId)$('translate-btn').disabled=false;}
+  }
+  function speak(){if(!currentTranslation)return;if(!('speechSynthesis'in window)){ $('status').textContent='Trình duyệt này không hỗ trợ đọc văn bản.';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(currentTranslation);u.lang=direction==='staff'?languages[$('language').value].locale:'vi-VN';u.rate=.9;window.speechSynthesis.speak(u);$('status').textContent='Đang yêu cầu giọng đọc của thiết bị. Giọng đọc tùy dữ liệu TTS đã cài.';}
+  let activeRecognition=null;
+  function listen(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){$('status').textContent='Trình duyệt không hỗ trợ nhận dạng giọng nói. Bạn có thể nhập bằng bàn phím.';return;}
+    if(activeRecognition){try{activeRecognition.abort();}catch(e){}}
+    const r=new SR();activeRecognition=r;r.lang=direction==='staff'?'vi-VN':languages[$('language').value].locale;r.interimResults=false;r.maxAlternatives=3;
+    r.onstart=()=>$('status').textContent='Đang nghe '+r.lang+'. Không đọc thông tin định danh bệnh nhân.';
+    r.onerror=e=>{$('status').textContent='Không nhận dạng được giọng nói ('+e.error+'). Có thể nhập bằng bàn phím.';activeRecognition=null;};
+    r.onresult=e=>{
+      const alternatives=Array.from(e.results[0]).map(x=>x.transcript.trim()).filter(Boolean);
+      $('source-text').value=alternatives[0]||'';
+      $('status').textContent='Đã nhận dạng. Hãy đọc lại câu trong ô nhập và sửa nếu sai, sau đó nhấn “Dịch nội dung”. Không tự động dịch để tránh dịch nhầm do nhận dạng giọng nói.';
+      if(alternatives.length>1)$('status').textContent+=' Các phương án khác: '+alternatives.slice(1).join(' / ');
+      activeRecognition=null;
+    };
+    r.onend=()=>{if(activeRecognition===r)activeRecognition=null;};
+    try{r.start();}catch(e){activeRecognition=null;$('status').textContent='Không thể khởi động micro: '+e.message;}
+  }
+  function reset(){ $('source-text').value='';$('category').value='all';currentPhrase=null;answerChoice='';$('answer-note').textContent='Chưa ghi nhận câu trả lời.';document.querySelectorAll('[data-answer]').forEach(b=>b.classList.remove('chosen'));$('patient-screen').classList.remove('show');$('large-text').checked=false;$('patient-big').style.fontSize='23px';setDirection('staff');renderPhrases();}
+  $('staff-mode').addEventListener('click',()=>setDirection('staff'));$('patient-mode').addEventListener('click',()=>setDirection('patient'));
+  $('language').addEventListener('change',()=>{setDirection(direction);renderPhrases();});$('category').addEventListener('change',renderPhrases);$('translate-btn').addEventListener('click',translate);$('source-text').addEventListener('input',()=>{if(currentTranslation){translationRequestId++;clearResult();$('status').textContent='Nội dung đã thay đổi. Hãy dịch lại bằng câu khớp thư viện.';}});$('clear-btn').addEventListener('click',()=>{$('source-text').value='';translationRequestId++;clearResult();});$('speak-btn').addEventListener('click',speak);$('mic-btn').addEventListener('click',listen);$('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentTranslation);$('status').textContent='Đã sao chép bản dịch.';}catch(e){$('status').textContent='Không thể truy cập clipboard trong ngữ cảnh hiện tại.';}});
+  $('patient-view-btn').addEventListener('click',()=>{if(!currentTranslation){$('patient-screen').classList.remove('show');$('status').textContent='Không có bản dịch đã kiểm tra để hiển thị cho bệnh nhân.';return;}$('patient-screen').classList.toggle('show');$('patient-big').textContent=currentTranslation;});$('large-text').addEventListener('change',e=>{$('patient-big').style.fontSize=e.target.checked?'31px':'23px';});$('reset-btn').addEventListener('click',reset);
+  document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{answerChoice=b.dataset.answer;document.querySelectorAll('[data-answer]').forEach(x=>x.classList.toggle('chosen',x.dataset.answer===answerChoice));const labels={yes:'Có',no:'Không',unsure:'Không rõ'};$('answer-note').textContent='Câu trả lời mô phỏng: '+labels[answerChoice]+'. Cần ghi nhận theo quy trình chính thức của khoa.';$('status').textContent='Đã chọn câu trả lời mô phỏng; chưa có kết luận an toàn.';}));
+  renderPhrases();setDirection('staff');
+  // Deterministic local tests. Open the file with ?test=1 to run.
+  if(new URLSearchParams(location.search).has('test')){
+    const results=[];const check=(name,fn)=>{try{fn();results.push('PASS  '+name);}catch(e){results.push('FAIL  '+name+' — '+e.message);}};
+    check('Chuẩn hóa hoa thường, dấu câu và khoảng trắng',()=>{if(normalizePhrase('  BẠN   BAO NHIÊU TUỔI ? ')!=='bạn bao nhiêu tuổi')throw Error('chuẩn hóa sai');});
+    check('Câu tuổi Việt → Anh',()=>{if(getVerifiedTranslation('Bạn bao nhiêu tuổi?','vi','en')!=='How old are you?')throw Error('bản dịch sai');});
+    check('Câu tuổi Anh → Việt',()=>{if(getVerifiedTranslation('How old are you?','en','vi')!=='Bạn bao nhiêu tuổi?')throw Error('bản dịch ngược sai');});
+    check('Mọi câu mẫu có bản dịch đủ 8 ngôn ngữ',()=>{for(const p of phrases)for(const code of Object.keys(languages))if(!p.tr[code])throw Error(p.id+' thiếu '+code);});
+    check('Tra cứu câu mẫu hai chiều cho mọi ngôn ngữ',()=>{for(const p of phrases)for(const code of Object.keys(languages)){if(getVerifiedTranslation(p.vi,'vi',code)!==p.tr[code])throw Error(p.id+' vi>'+code);if(getVerifiedTranslation(p.tr[code],code,'vi')!==p.vi)throw Error(p.id+' '+code+'>vi');}});
+    check('Chuẩn hóa câu mẫu tiếng Đức vẫn khớp',()=>{const p=phrases.find(x=>x.id==='pacemaker');if(getVerifiedTranslation('  '+p.tr.de.toUpperCase()+'  ', 'de','vi')!==p.vi)throw Error('không khớp câu Đức');});
+    check('Có đủ nhóm câu giao tiếp',()=>{if(!['mri','ct','scan','after'].every(x=>phrases.some(p=>p.cat===x)))throw Error('thiếu nhóm câu');});
+    check('Câu tự do không có bản dịch kiểm chứng sẽ bị chặn',()=>{if(getVerifiedTranslation('Một câu hoàn toàn không có trong thư viện','vi','en'))throw Error('câu tự do không được chặn');});
+    check('Hít vào có bản dịch tiếng Anh cố định',()=>{if(getVerifiedTranslation('Hít vào','vi','en')!=='Breathe in.')throw Error('sai cụm Hít vào');});
+    check('Hít sâu vào có bản dịch tiếng Anh cố định',()=>{if(getVerifiedTranslation('Hít sâu vào','vi','en')!=='Take a deep breath in.')throw Error('sai cụm Hít sâu vào');});
+    check('Thở ra có bản dịch tiếng Anh cố định',()=>{if(getVerifiedTranslation('Thở ra','vi','en')!=='Breathe out.')throw Error('sai cụm Thở ra');});
+    check('Nín thở có bản dịch tiếng Anh cố định',()=>{if(getVerifiedTranslation('Nín thở','vi','en')!=='Hold your breath.')throw Error('sai cụm Nín thở');});
+    check('Không gọi dịch vụ dịch máy bên ngoài',()=>{if(/translate\.googleapis\.com|api\.mymemory\.translated\.net/.test(document.documentElement.innerHTML))throw Error('còn endpoint dịch máy');});
+    check('Nút đọc/copy bị khóa khi chưa có bản dịch',()=>{clearResult();if(!$('speak-btn').disabled||!$('copy-btn').disabled)throw Error('nút chưa khóa');});
+    const passed=results.filter(x=>x.startsWith('PASS')).length;const failed=results.length-passed;$('test-results').classList.add('show');$('test-results').textContent='KIỂM THỬ CỤC BỘ: '+passed+'/'+results.length+' đạt\n'+results.join('\n');document.body.dataset.testResult=failed===0?'PASS':'FAIL';
+  }
+  function speechRecognitionSafetyCheck(){return $('mic-btn')&&typeof listen==='function';}
 
-Chữ lớn cho bệnh nhân
-Đặt lại
-Radiology Talk v0.6.1 · Thư viện câu mẫu có kiểm soát · Không phải thiết bị y tế đã được chứng nhận
+  if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker registration failed:',err));});}
+
+})();
+</script>
+</body>
+</html>
