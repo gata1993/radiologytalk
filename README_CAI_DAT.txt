@@ -1,46 +1,54 @@
-RADIOLOGY TALK v0.8.0 — HỘI THOẠI TỰ ĐỘNG HAI CHIỀU
+RADIOLOGY TALK 0.7.1 — HỘI THOẠI HAI CHIỀU + THƯ VIỆN CÂU MẪU CT/MRI
 
-GÓI CẬP NHẬT
-- index.html: giao diện hội thoại tự động, tự phát hiện ngôn ngữ và chọn chiều dịch.
-- sw.js: cập nhật cache sang phiên bản 0.8.0.
-- README_CAI_DAT.txt: hướng dẫn cài đặt và giới hạn kỹ thuật.
+GÓI CẬP NHẬT GỒM
+- index.html: hội thoại hai chiều, nhận dạng giọng nói, dịch trực tuyến và thư viện câu mẫu chuyên ngành.
+- sw.js: service worker, đổi cache sang phiên bản 0.7.1.
+- README_CAI_DAT.txt: hướng dẫn này.
 
-CÁCH HOẠT ĐỘNG
-1. Chọn ngôn ngữ bệnh nhân ở phía trên.
-2. Nhân viên nói tiếng Việt hoặc bệnh nhân nói ngôn ngữ đã chọn vào cùng một microphone.
-3. Whisper Tiny đa ngôn ngữ chạy trong trình duyệt để nhận dạng lời nói.
-4. Language Detector của Chrome nhận diện ngôn ngữ văn bản; ứng dụng tự xác định chiều dịch.
-5. Translator API của Chrome dịch trực tiếp trên thiết bị.
-6. Bản dịch xuất hiện trong luồng hội thoại; có nút đọc thành tiếng và sao chép.
-
-YÊU CẦU
-- Nên dùng Google Chrome 138 trở lên trên máy tính để có Translator API và Language Detector API tích hợp. Safari chưa hỗ trợ hai API này.
-- Trang cần chạy bằng HTTPS (GitHub Pages đáp ứng).
-- Lần đầu dùng nghe giọng nói, ứng dụng tải thư viện Transformers.js và mô hình Whisper Tiny từ CDN / Hugging Face. Mô hình có thể chiếm dung lượng đáng kể; tốc độ phụ thuộc mạng và cấu hình máy. Các lần sau có thể dùng bộ nhớ đệm của trình duyệt.
-- AI dịch tích hợp Chrome sẽ tải gói ngôn ngữ theo cặp dịch khi cần. Các mô hình được chạy trên thiết bị; không cần API Key và ứng dụng không gọi dịch vụ dịch trả phí.
-- Cần Internet trong lần tải mô hình đầu tiên; đây không phải bản cài đặt offline hoàn toàn ngay từ đầu.
+ĐIỂM BỔ SUNG 0.7.1
+- Khôi phục thư viện câu hỏi/hướng dẫn chuyên ngành Chẩn đoán hình ảnh.
+- 5 nhóm: Tiếp nhận & hướng dẫn; Sàng lọc MRI; CT & thuốc cản quang; Trong lúc chụp; Sau khi chụp.
+- Có ô tìm kiếm theo tiêu đề, nội dung và chủ đề.
+- Chạm một câu sẽ điền câu tiếng Việt vào ô Nhân viên nói; người dùng kiểm tra/sửa trước khi nhấn dịch.
+- Có 52 câu mẫu tiếng Việt. Câu được dịch bằng dịch vụ đang chọn trong cấu hình (không coi là bản dịch chuyên môn đã thẩm định).
+- Giữ nguyên giao tiếp tự do hai chiều và 8 ngôn ngữ bệnh nhân của 0.7.0.
 
 CẬP NHẬT TRÊN GITHUB PAGES
 1. Mở repository https://github.com/gata1993/radiologytalk.
-2. Trong thư mục gốc, chọn Add file > Upload files.
-3. Tải lên và thay thế index.html, sw.js từ gói v0.8.0.
-4. Không xóa manifest.webmanifest hoặc thư mục icons hiện có.
-5. Commit trực tiếp vào main branch. Có thể dùng commit message: Update Radiology Talk v0.8.0
-6. Chờ Actions có dấu tích xanh. Mở https://gata1993.github.io/radiologytalk/ bằng Google Chrome và tải lại mạnh.
+2. Vào thư mục gốc, cùng vị trí đang có index.html, sw.js và manifest.webmanifest.
+3. Chọn Add file > Upload files.
+4. Chọn index.html và sw.js trong gói 0.7.1. Có thể tải thêm README_CAI_DAT.txt.
+5. Commit changes để thay thế hai file cùng tên.
+6. Giữ nguyên manifest.webmanifest và thư mục icons hiện có.
+7. Chờ GitHub Pages cập nhật, mở https://gata1993.github.io/radiologytalk/ rồi tải lại mạnh (Mac: Command + Shift + R).
 
-CÁCH DÙNG
-- Chọn ngôn ngữ bệnh nhân.
-- Nhấn “Bắt đầu hội thoại tự động” và cho phép microphone.
-- Hai bên lần lượt nói vào cùng micro. Ứng dụng tự chia đoạn theo khoảng dừng, nhận dạng ngôn ngữ, chọn chiều dịch và hiển thị kết quả.
-- Có thể nhập/dán nội dung vào ô bên dưới và chọn “Tự nhận diện và dịch”. Câu mẫu CT/MRI vẫn có thể chọn từ thư viện; câu được chuyển sang ô hội thoại tự động.
-- Nhấn “Dừng nghe” khi kết thúc.
+CÁCH DÙNG THƯ VIỆN CÂU MẪU
+1. Kéo xuống khu vực “Thư viện câu hỏi & hướng dẫn chuyên ngành Chẩn đoán hình ảnh”.
+2. Chọn nhóm câu hoặc nhập từ khóa tìm kiếm.
+3. Chạm câu muốn dùng. Câu sẽ được điền vào ô “Nhân viên nói”.
+4. Kiểm tra/sửa câu cho phù hợp với tình huống thực tế.
+5. Chọn ngôn ngữ bệnh nhân và nhấn “Dịch sang ngôn ngữ bệnh nhân”.
 
-GIỚI HẠN / BẢO MẬT
-- Đây là bản thử nghiệm; chưa được kiểm thử lâm sàng hoặc chứng nhận là thiết bị y tế. Whisper Tiny có thể nghe sai trong môi trường ồn, giọng địa phương, nhiều người nói chồng lấp hoặc câu ngắn. Ngưỡng tách câu có thể cần điều chỉnh theo microphone và môi trường.
-- Nhận diện ngôn ngữ yêu cầu nội dung đủ dài; câu quá ngắn có thể bị phân loại sai. Hệ thống chỉ tự dịch khi ngôn ngữ nhận diện khớp tiếng Việt hoặc ngôn ngữ bệnh nhân đã chọn.
-- Translator API là dịch máy tích hợp của trình duyệt, không phải mô hình chuyên biệt được thẩm định cho y khoa. Không thể bảo đảm dịch chính xác thuật ngữ, phủ định, liều lượng, thời gian hoặc đơn vị.
-- Không dùng phần mềm làm căn cứ duy nhất cho sàng lọc MRI, đánh giá dị ứng/phản ứng thuốc cản quang, thai kỳ, đồng thuận hoặc quyết định chuyên môn. Với thông tin an toàn, phải hỏi lại, xác nhận và đối chiếu quy trình chính thức.
-- Ứng dụng không lưu tệp âm thanh hoặc lịch sử hội thoại sau khi đóng/tải lại trang. Âm thanh được xử lý trong trình duyệt. Tên và tệp mô hình được tải từ bên thứ ba; không nhập dữ liệu định danh bệnh nhân.
+CÁCH DÙNG HỘI THOẠI TỰ DO
+A. NHÂN VIÊN NÓI: chọn ngôn ngữ bệnh nhân; nhập tiếng Việt hoặc dùng microphone; kiểm tra bản chép; nhấn dịch.
+B. BỆNH NHÂN NÓI: bệnh nhân nói bằng ngôn ngữ đã chọn hoặc nhân viên nhập giúp; kiểm tra bản chép; nhấn dịch sang tiếng Việt.
+
+DỊCH TRỰC TUYẾN / CHI PHÍ
+- Mặc định: Google Translate qua endpoint web không cần API key. Đây là endpoint không có cam kết API chính thức; có thể bị giới hạn, thay đổi hoặc ngừng hoạt động. Không cam kết miễn phí không giới hạn.
+- Tùy chọn: Google Cloud Translation API chính thức; cần dự án, bật API và API key. Kiểm tra điều kiện và giá hiện hành trước khi sử dụng.
+- Không commit API key lên GitHub. Nếu dùng key, hãy giới hạn theo tên miền GitHub Pages và chỉ cho phép Translation API.
+
+GIỌNG NÓI VÀ QUYỀN RIÊNG TƯ
+- Nhận dạng giọng nói phụ thuộc trình duyệt/thiết bị, cần HTTPS và quyền microphone.
+- Ứng dụng không tạo/lưu tệp ghi âm. Trình duyệt/nhà cung cấp nhận dạng có thể xử lý âm thanh để tạo bản chép.
+- Nội dung dịch được gửi qua Internet tới nhà cung cấp dịch. Không nhập tên, ngày sinh, mã hồ sơ, số điện thoại hoặc thông tin định danh bệnh nhân.
+- Lịch sử hội thoại chỉ giữ tạm trong trang đang mở; tải lại trang sẽ xóa lịch sử.
+
+GIỚI HẠN AN TOÀN
+- Thư viện là câu gợi ý giao tiếp, không phải phiếu sàng lọc chính thức.
+- Dịch máy có thể nhầm phủ định, thuật ngữ, thời gian, đơn vị hoặc ngữ cảnh. Các câu hỏi liên quan thiết bị cấy ghép, dị vật kim loại, thai kỳ, bệnh thận, dị ứng/ phản ứng thuốc cản quang phải được đối chiếu quy trình chính thức của khoa.
+- Không dùng ứng dụng làm căn cứ duy nhất cho sàng lọc MRI, quyết định tiêm thuốc cản quang, đồng thuận hoặc quyết định chuyên môn. Cần phiên dịch viên y khoa khi có thể và khi thông tin quan trọng chưa rõ.
+- Phần mềm thử nghiệm, không phải thiết bị y tế được chứng nhận.
 
 KIỂM TRA
-Mở trang kèm ?test=1 để xem các thành phần cục bộ. Kiểm tra này không chứng minh độ chính xác nhận dạng giọng nói hoặc độ chính xác y khoa.
+Mở URL trang kèm ?test=1 để xem kiểm tra giao diện cục bộ. Phần kiểm tra này không chứng minh độ chính xác bản dịch, khả năng truy cập API hoặc chất lượng nhận dạng giọng nói.

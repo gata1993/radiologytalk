@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'radiology-talk-v0.8.0';
+const CACHE_NAME = 'radiology-talk-v0.7.1';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

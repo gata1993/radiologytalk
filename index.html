@@ -6,15 +6,10 @@
 <meta name="theme-color" content="#123b52">
 <meta name="description" content="Radiology Talk — công cụ hỗ trợ giao tiếp hai chiều giữa nhân viên chẩn đoán hình ảnh và bệnh nhân.">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>Radiology Talk 0.8.0 — Hội thoại tự động</title>
+<title>Radiology Talk 0.7.1 — Hội thoại hai chiều</title>
 <style>
 :root{color-scheme:light;--navy:#123b52;--navy2:#1d536d;--teal:#087f8c;--teal-soft:#e8f6f5;--blue-soft:#eef5fa;--ink:#18313e;--muted:#607783;--line:#d8e4e9;--paper:#fff;--bg:#f2f6f8;--good:#176c4a;--good-bg:#eaf6ef;--warn:#80520c;--warn-bg:#fff6e5;--bad:#9a3939;--bad-bg:#fff0f0;--shadow:0 10px 28px rgba(18,59,82,.07)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.48}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.shell{max-width:1200px;margin:0 auto;padding:18px 18px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--navy);color:white;font-size:24px;font-weight:800;box-shadow:var(--shadow)}h1{font-size:23px;line-height:1.12;margin:0;color:var(--navy);letter-spacing:-.45px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.version{font-size:12px;border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:99px;color:var(--navy);font-weight:750;white-space:nowrap}.intro{background:var(--warn-bg);border:1px solid #efdbb0;border-radius:14px;padding:12px 14px;margin-bottom:15px;color:#674a1a;font-size:12px}.intro strong{display:block;font-size:13px;margin-bottom:3px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:13px 15px;margin-bottom:15px;box-shadow:var(--shadow)}.toolbar label{font-size:12px;font-weight:750;color:var(--muted);display:block;margin-bottom:4px}.toolbar select,.settings select,.settings input{min-height:40px;border:1px solid #cbd9df;border-radius:10px;background:#fff;color:var(--ink);padding:8px 11px;min-width:190px}.toolbar .lang-wrap{flex:1;min-width:205px}.toolbar .service{font-size:12px;color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:#c28a28;display:inline-block}.dot.ok{background:#21835c}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow);min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}.panel-title{display:flex;align-items:center;gap:10px}.step{width:34px;height:34px;border-radius:11px;background:var(--blue-soft);color:var(--navy);display:grid;place-items:center;font-weight:850}.panel.patient .step{background:var(--teal-soft);color:var(--teal)}h2{font-size:17px;color:var(--navy);margin:0}.panel.patient h2{color:var(--teal)}.direc{font-size:11px;color:var(--muted);margin-top:3px}.tag{font-size:10px;font-weight:800;letter-spacing:.3px;border-radius:99px;padding:5px 8px;background:var(--blue-soft);color:var(--navy);white-space:nowrap}.patient .tag{background:var(--teal-soft);color:var(--teal)}.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:12px;font-weight:800;color:#4e6673}.field-label small{font-weight:500;color:#80929b}.entry{width:100%;min-height:126px;resize:vertical;border:1px solid #cad9df;border-radius:12px;padding:12px 13px;color:var(--ink);background:#fff;line-height:1.55;font-size:15px;outline:none}.entry:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,127,140,.1)}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}.btn{border:0;border-radius:10px;min-height:41px;padding:9px 13px;background:var(--navy2);color:white;font-size:12px;font-weight:780;display:inline-flex;align-items:center;justify-content:center;gap:6px}.patient .btn.primary{background:var(--teal)}.btn.alt{background:#eaf1f5;color:var(--navy)}.btn.line{border:1px solid var(--line);background:white;color:var(--navy)}.btn.mic{background:#f4edf9;color:#6c368c}.btn.mic.live{background:#9b3232;color:white;animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(155,50,50,.13)}}.btn.slim{min-height:34px;padding:6px 10px;font-size:11px}.btn.full{flex:1}.status{font-size:11px;color:var(--muted);min-height:18px;margin-top:7px}.status.error{color:var(--bad)}.status.good{color:var(--good)}.voice-note{font-size:10px;color:#87979f;margin-top:4px}.output{margin-top:13px;border:1px solid #d8e7ed;border-radius:13px;background:#f7fbfd;padding:13px;min-height:128px}.patient .output{border-color:#cce9e5;background:#f5fbfa}.output-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:800;margin-bottom:8px}.translated{font-size:19px;line-height:1.55;color:#153e58;font-weight:650;white-space:pre-wrap;overflow-wrap:anywhere;min-height:48px}.patient .translated{color:#075f68}.placeholder{font-size:13px;font-weight:450;color:#8a9aa2}.out-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.out-actions .btn{min-height:34px;padding:6px 10px;font-size:11px}.quick{border-top:1px solid #e9eff2;margin-top:14px;padding-top:12px}.quick-title{font-size:11px;font-weight:800;color:#5b7480;margin-bottom:7px}.quick-list{display:flex;flex-wrap:wrap;gap:6px}.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px;font-size:11px;color:#526a76}.quick button:hover{border-color:#7eaab6;background:#f3fafb}.safety{margin-top:15px;background:#fff9ed;border:1px solid #f0dfbd;border-radius:13px;padding:12px 14px;font-size:11px;color:#70552a}.safety strong{display:block;margin-bottom:3px;font-size:12px}.history{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow)}.history-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.history h2{font-size:15px}.history-list{display:grid;gap:8px}.empty-history{font-size:12px;color:#8899a1;padding:9px 0}.turn{border:1px solid #e4ecef;border-radius:11px;padding:10px 12px;background:#fbfdfe}.turn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;font-weight:800;margin-bottom:5px}.turn-source{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.turn-target{font-size:13px;font-weight:700;color:var(--navy);margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere}.settings{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.settings summary{cursor:pointer;font-size:12px;color:var(--navy);font-weight:800}.settings-inner{padding-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:5px}.settings input,.settings select{width:100%;min-width:0}.settings .wide{grid-column:1/-1}.settings .help{font-size:10px;color:#71848e;line-height:1.5;margin-top:5px}.footer{text-align:center;color:#8b9aa2;font-size:10px;margin-top:18px}.hidden{display:none!important}
-
-/* Radiology Talk 0.8.0: automatic bilingual conversation */
-.auto-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:var(--shadow)}
-.auto-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.auto-kicker{font-size:10px;font-weight:900;letter-spacing:.8px;color:var(--teal);margin-bottom:5px}.auto-top h2{font-size:20px;margin:0;color:var(--navy)}.auto-top p{font-size:12px;color:var(--muted);max-width:690px;margin:6px 0 0}.engine-badge{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:99px;white-space:normal;max-width:245px}.engine-dot{width:8px;height:8px;border-radius:50%;background:#c38a28;flex:0 0 auto}.engine-badge.ready .engine-dot{background:#1d8a60}.engine-badge.error .engine-dot{background:#b24343}.auto-rules{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}.auto-rules>div{padding:10px 12px;background:#f1f6f8;border:1px solid #e1eaee;border-radius:11px;display:flex;flex-direction:column;gap:3px}.auto-rules>div:nth-child(2){background:#eff9f7;border-color:#d9eeea}.auto-rules b{font-size:13px;color:var(--navy)}.auto-rules span{font-size:11px;color:var(--muted)}.auto-controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.auto-start,.auto-send{background:var(--teal);color:white}.auto-start{min-height:48px;padding:11px 17px;font-size:13px}.auto-start.live{background:#a53636;animation:pulse 1.3s infinite}.auto-listen-status{font-size:11px;color:var(--muted);min-height:20px}.auto-model-note{font-size:10px;color:#667c87;margin:8px 0 14px;line-height:1.5}.auto-compose{border-top:1px solid #e8eff2;padding-top:13px}.auto-compose label{display:block;font-size:12px;font-weight:800;color:#4e6673;margin-bottom:6px}.auto-compose textarea{width:100%;min-height:76px;resize:vertical;border:1px solid #cad9df;border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;line-height:1.5}.auto-compose textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(8,127,140,.1)}.auto-compose-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.auto-feed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0 8px}.auto-feed-head h3{font-size:14px;color:var(--navy);margin:0}.auto-feed{display:grid;gap:9px}.auto-empty{padding:15px;border:1px dashed #d6e2e7;border-radius:11px;color:#8a9aa2;font-size:12px;text-align:center}.auto-turn{border:1px solid #e0e9ed;border-radius:13px;padding:11px 12px;background:#fbfdfe}.auto-turn.staff{border-left:4px solid #1b698b}.auto-turn.patient{border-left:4px solid #0b8c82}.auto-turn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);font-weight:850;margin-bottom:7px}.auto-turn-tag{border-radius:99px;background:#eaf2f6;padding:4px 7px}.auto-turn.patient .auto-turn-tag{background:#e5f4f1}.auto-original{font-size:13px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}.auto-translation{font-size:16px;color:var(--navy);font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:7px;padding-top:7px;border-top:1px solid #e9eff2}.auto-turn-actions{display:flex;gap:6px;margin-top:8px}.auto-turn-actions button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:5px 9px;font-size:10px}.auto-warning{margin-top:14px;padding:11px 12px;border-radius:11px;background:#fff8e9;border:1px solid #f1dfb9;color:#70552a;font-size:10px;line-height:1.5}.manual-fallback{margin:0 0 16px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 13px}.manual-fallback summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--navy)}.manual-fallback .grid{margin-top:13px}
-
 @media(max-width:850px){.shell{padding:12px 10px 30px}.grid{grid-template-columns:1fr}.panel{padding:14px}.toolbar{gap:9px}.toolbar .service{margin-left:0;width:100%}.top{align-items:flex-start}.version{font-size:10px}.settings-inner{grid-template-columns:1fr}.settings .wide{grid-column:auto}}
 @media(max-width:420px){h1{font-size:20px}.logo{width:41px;height:41px}.version{white-space:normal;text-align:center;max-width:105px}.panel-head{gap:6px}.tag{font-size:9px}.actions .btn{flex:1}.translated{font-size:18px}}
 
@@ -44,7 +39,7 @@
 <div class="shell">
 <header class="top">
   <div class="brand"><div class="logo" aria-hidden="true">✚</div><div><h1>Radiology Talk</h1><div class="sub">Hội thoại hai chiều · CT / MRI · Giao tiếp bệnh nhân</div></div></div>
-  <div class="version">PHIÊN BẢN 0.8.0</div>
+  <div class="version">PHIÊN BẢN 0.7.1</div>
 </header>
 <div class="intro"><strong>⚠ Công cụ hỗ trợ giao tiếp — không thay thế phiên dịch viên y khoa.</strong>Bản dịch là bản dịch máy, có thể sai hoặc bỏ sót ý. Không dùng làm căn cứ duy nhất cho sàng lọc MRI, dị ứng thuốc cản quang, đồng thuận hay quyết định chuyên môn. Với câu trả lời quan trọng, hãy hỏi lại bằng câu ngắn và xác nhận bệnh nhân đã hiểu.</div>
 <section class="toolbar" aria-label="Cài đặt hội thoại">
@@ -53,36 +48,6 @@
   </select></div>
   <div class="service"><span id="service-dot" class="dot"></span><span id="service-status">Dịch trực tuyến · chưa kiểm tra kết nối</span></div>
 </section>
-<section class="auto-panel" aria-labelledby="auto-title">
-  <div class="auto-top">
-    <div>
-      <div class="auto-kicker">CHẾ ĐỘ HỘI THOẠI TỰ ĐỘNG</div>
-      <h2 id="auto-title">Một micro · Hai chiều · Tự nhận diện ngôn ngữ</h2>
-      <p>Nhân viên nói tiếng Việt, bệnh nhân nói ngôn ngữ đã chọn. Hệ thống tự nhận diện ngôn ngữ, xác định chiều dịch và đọc bản dịch.</p>
-    </div>
-    <div class="engine-badge" id="engine-badge"><span class="engine-dot"></span><span id="engine-status">Đang kiểm tra AI trên thiết bị…</span></div>
-  </div>
-  <div class="auto-rules">
-    <div><b>Tiếng Việt</b><span>→ Ngôn ngữ bệnh nhân</span></div>
-    <div><b id="auto-patient-language">English</b><span>→ Tiếng Việt</span></div>
-  </div>
-  <div class="auto-controls">
-    <button class="btn auto-start" id="auto-start" type="button">🎙 Bắt đầu hội thoại tự động</button>
-    <button class="btn line" id="auto-stop" type="button" disabled>■ Dừng nghe</button>
-    <span id="auto-listen-status" class="auto-listen-status" aria-live="polite">Chưa bật microphone.</span>
-  </div>
-  <div class="auto-model-note" id="auto-model-note">AI dịch tích hợp và mô hình nhận dạng giọng nói chạy trên thiết bị. Lần đầu sử dụng cần Internet để tải mô hình; âm thanh không được gửi tới máy chủ nhận dạng.</div>
-  <div class="auto-compose">
-    <label for="auto-input">Hoặc nhập / dán một câu — hệ thống tự nhận diện chiều dịch</label>
-    <textarea id="auto-input" placeholder="Nhập tiếng Việt hoặc ngôn ngữ của bệnh nhân…"></textarea>
-    <div class="auto-compose-actions"><button class="btn auto-send" id="auto-send" type="button">Tự nhận diện và dịch</button><button class="btn line" id="auto-clear" type="button">Xóa nội dung</button></div>
-  </div>
-  <div class="auto-feed-head"><h3>Hội thoại trực tiếp</h3><button class="btn line slim" id="auto-clear-feed" type="button">Xóa lịch sử</button></div>
-  <div id="auto-feed" class="auto-feed" aria-live="polite"><div class="auto-empty">Các lượt trao đổi sẽ xuất hiện tại đây. Nội dung chỉ giữ trong phiên mở hiện tại.</div></div>
-  <div class="auto-warning"><strong>Lưu ý chuyên môn:</strong> AI dịch không phải mô hình được thẩm định riêng cho y khoa. Luôn kiểm tra phủ định, số lượng, vị trí, thời gian, đơn vị và thuật ngữ; phải xác nhận lại các câu trả lời liên quan an toàn MRI, thai kỳ, dị ứng và thuốc cản quang.</div>
-</section>
-<details class="manual-fallback">
-  <summary>Chế độ nhập thủ công từng chiều (dự phòng)</summary>
 <main class="grid">
   <section class="panel staff" aria-labelledby="staff-title">
     <div class="panel-head"><div class="panel-title"><div class="step">1</div><div><h2 id="staff-title">Nhân viên nói</h2><div class="direc">Tiếng Việt → Ngôn ngữ bệnh nhân</div></div></div><span class="tag">NHÂN VIÊN → BỆNH NHÂN</span></div>
@@ -106,11 +71,10 @@
     <div class="quick"><div class="quick-title">KHÔNG CẦN DÙNG THUẬT NGỮ Y KHOA</div><div class="voice-note">Bệnh nhân có thể nói theo cách tự nhiên của họ, kể cả câu dài hoặc diễn đạt chưa rõ. Hãy nghe hết câu, kiểm tra bản chép và dịch sang tiếng Việt.</div></div>
   </section>
 </main>
-</details>
 
 <section class="phrase-library" aria-labelledby="phrase-library-title">
   <div class="library-heading">
-    <div><h2 id="phrase-library-title">Thư viện câu hỏi & hướng dẫn chuyên ngành Chẩn đoán hình ảnh</h2><p>Chọn câu phù hợp để đưa vào ô hội thoại tự động. Hệ thống sẽ nhận diện tiếng Việt và dịch sang ngôn ngữ bệnh nhân đã chọn. Có thể tìm nhanh theo từ khóa.</p></div>
+    <div><h2 id="phrase-library-title">Thư viện câu hỏi & hướng dẫn chuyên ngành Chẩn đoán hình ảnh</h2><p>Chọn câu phù hợp để điền vào ô “Nhân viên nói”, sau đó kiểm tra và nhấn “Dịch sang ngôn ngữ bệnh nhân”. Có thể tìm nhanh theo từ khóa.</p></div>
     <div class="library-controls">
       <select id="phrase-category" aria-label="Lọc nhóm câu">
         <option value="all">Tất cả nhóm câu</option>
@@ -130,13 +94,13 @@
 
 <section class="safety"><strong>⚠ Xác nhận lại các thông tin an toàn</strong>Khi trao đổi về dị ứng, thuốc cản quang, thiết bị cấy ghép, dị vật kim loại, thai kỳ, bệnh thận hoặc tiền sử phẫu thuật: không dựa vào một bản dịch đơn lẻ. Hãy chia câu hỏi thành từng ý, yêu cầu bệnh nhân xác nhận và đối chiếu quy trình chính thức của khoa.</section>
 <section class="history"><div class="history-head"><h2>Hội thoại trong phiên hiện tại</h2><button class="btn line slim" id="clear-history" type="button">Xóa hội thoại</button></div><div id="history-list" class="history-list"><div class="empty-history">Chưa có nội dung hội thoại. Nội dung chỉ được giữ tạm trong trang đang mở, không lưu vào bộ nhớ của ứng dụng.</div></div></section>
-<details class="settings" style="display:none"><summary>⚙ Cấu hình dịch trực tuyến</summary><div class="settings-inner">
+<details class="settings"><summary>⚙ Cấu hình dịch trực tuyến</summary><div class="settings-inner">
   <div><label for="provider">Dịch vụ dịch</label><select id="provider"><option value="google-web">Google Translate · không cần khóa (thử nghiệm)</option><option value="google-cloud">Google Cloud Translation API · chính thức</option></select></div>
   <div id="cloud-key-wrap" class="hidden"><label for="cloud-key">Google Cloud API key</label><input id="cloud-key" type="password" autocomplete="off" placeholder="Dán API key tại đây"></div>
   <div class="wide" id="provider-help">Đang dùng giao diện dịch không cần khóa của Google Translate. Đây là endpoint không có cam kết API chính thức; có thể bị giới hạn hoặc thay đổi. Khi không dịch được, ứng dụng sẽ báo lỗi thay vì âm thầm dùng một dịch vụ khác.</div>
   <div class="wide help">Google Cloud Translation là API chính thức nhưng cần tạo dự án, bật dịch vụ và cấp API key. Trang giá Google Cloud hiện công bố 500.000 ký tự/tháng đầu tiên miễn phí; cần kiểm tra điều kiện tài khoản và cấu hình thanh toán của Google trước khi dùng. Khóa bạn nhập ở đây chỉ giữ trong bộ nhớ trang hiện tại, không lưu trong ứng dụng. Tuy nhiên, khóa vẫn được gửi tới Google trong yêu cầu dịch; hãy giới hạn khóa theo tên miền GitHub Pages và chỉ cho phép Translation API.</div>
 </div></details>
-<footer class="footer">Radiology Talk 0.8.0 · AI trên thiết bị · Bản thử nghiệm · Không phải thiết bị y tế được chứng nhận · Không nhập tên, ngày sinh, mã hồ sơ hoặc thông tin định danh bệnh nhân.</footer>
+<footer class="footer">Radiology Talk 0.7.1 · Bản thử nghiệm · Không phải thiết bị y tế được chứng nhận · Không nhập tên, ngày sinh, mã hồ sơ hoặc thông tin định danh bệnh nhân.</footer>
 </div>
 <div id="patient-display" class="hidden" role="dialog" aria-modal="true" aria-label="Màn hình dành cho bệnh nhân" style="position:fixed;inset:0;background:#10384e;color:white;z-index:20;padding:24px;display:none;align-items:center;justify-content:center;text-align:center">
   <button id="close-patient-display" type="button" style="position:absolute;top:16px;right:16px;border:1px solid #ffffff66;background:#ffffff18;color:white;border-radius:10px;padding:10px 13px;font-weight:700">Đóng ✕</button><div><div style="font-size:12px;opacity:.72;letter-spacing:1px;margin-bottom:18px">RADIOLOGY TALK</div><div id="patient-display-text" style="font-size:clamp(26px,5vw,48px);font-weight:750;line-height:1.35;max-width:900px"></div><div style="font-size:13px;opacity:.65;margin-top:24px">Vui lòng đọc nội dung trên màn hình</div></div>
@@ -328,7 +292,7 @@
     const checks=[];const add=(n,ok)=>checks.push({n,ok});
     add('Có hai chiều hội thoại',!!$('staff-translate')&&!!$('patient-translate'));
     add('Có tám ngôn ngữ bệnh nhân',Object.keys(LANGS).length===8);
-    add('Có bộ giao tiếp tự động',!!$('auto-start')&&!!$('auto-send')&&!!$('auto-feed'));
+    add('Có lựa chọn dịch thử nghiệm và API chính thức',!!$('provider')&&$('provider').options.length===2);
     add('Có khung nhập tự do cho cả hai phía',!!$('staff-input')&&!!$('patient-input'));
     add('Có vùng lịch sử hội thoại tạm',!!$('history-list'));
     add('Có thư viện câu mẫu chuyên ngành',!!$('phrase-list')&&MEDICAL_PHRASES.length>=40);
@@ -336,7 +300,7 @@
     add('Có tìm kiếm câu mẫu',!!$('phrase-search'));
     add('Có đủ câu hỏi an toàn MRI và CT',MEDICAL_PHRASES.some(p=>p.cat==='mri'&&p.safety)&&MEDICAL_PHRASES.some(p=>p.cat==='ct'&&p.safety));
     const panel=document.createElement('section');panel.className='history';panel.style.marginTop='14px';
-    const h=document.createElement('h2');h.textContent='Kiểm tra Radiology Talk 0.8.0';
+    const h=document.createElement('h2');h.textContent='Kiểm tra Radiology Talk 0.7.1';
     const local=document.createElement('div');local.style.fontSize='12px';local.style.whiteSpace='pre-line';local.style.margin='8px 0 12px';local.textContent=checks.map(c=>(c.ok?'✓ ':'✗ ')+c.n).join('\n');
     const liveBtn=document.createElement('button');liveBtn.type='button';liveBtn.className='btn';liveBtn.textContent='Thử dịch trực tuyến hai chiều';
     const liveOut=document.createElement('pre');liveOut.style.whiteSpace='pre-wrap';liveOut.style.fontSize='12px';liveOut.style.color='#37525f';liveOut.style.margin='12px 0 0';liveOut.textContent='Chưa kiểm tra dịch vụ trực tuyến. Nhấn nút để gửi hai câu kiểm tra không chứa thông tin bệnh nhân.';
@@ -346,243 +310,5 @@
   }
 })();
 </script>
-
-<script type="module">
-const $rt = (id) => document.getElementById(id);
-const languageMap = {
-  'en': {name:'English', speech:'en-US'},
-  'de': {name:'Deutsch', speech:'de-DE'},
-  'ru': {name:'Русский', speech:'ru-RU'},
-  'zh-CN': {name:'中文（简体）', speech:'zh-CN'},
-  'ja': {name:'日本語', speech:'ja-JP'},
-  'fr': {name:'Français', speech:'fr-FR'},
-  'es': {name:'Español', speech:'es-ES'},
-  'ko': {name:'한국어', speech:'ko-KR'}
-};
-const normalizeLang = (code) => {
-  const c = String(code || '').toLowerCase();
-  if (c.startsWith('zh')) return 'zh';
-  if (c.startsWith('vi')) return 'vi';
-  return c.split('-')[0];
-};
-const autoState = {
-  detector:null, translators:new Map(), transcriber:null, mediaStream:null,
-  audioContext:null, analyser:null, recorder:null, active:false, raf:0,
-  speechActive:false, speechChunks:[], preRoll:[], lastVoiceAt:0,
-  segmentStart:0, pending:Promise.resolve(), turnCount:0, ttsActive:false
-};
-function setEngineStatus(message, kind='') {
-  const badge=$rt('engine-badge');
-  $rt('engine-status').textContent=message;
-  badge.classList.toggle('ready',kind==='ready');
-  badge.classList.toggle('error',kind==='error');
-}
-function setListenStatus(message, kind='') {
-  const el=$rt('auto-listen-status');el.textContent=message;
-  el.style.color=kind==='error'?'#9a3939':kind==='good'?'#176c4a':'';
-}
-function selectedTarget(){
-  const raw=$rt('patient-language').value;
-  return raw==='zh-CN'?'zh':raw;
-}
-function updateAutoLanguageLabel(){
-  const raw=$rt('patient-language').value;
-  $rt('auto-patient-language').textContent=languageMap[raw]?.name||raw;
-}
-function languageApiAvailable(){ return ('LanguageDetector' in self) && ('Translator' in self); }
-async function ensureDetector(){
-  if(autoState.detector)return autoState.detector;
-  if(!('LanguageDetector' in self))throw new Error('Trình duyệt không có AI nhận diện ngôn ngữ tích hợp. Hãy mở Radiology Talk bằng Google Chrome phiên bản 138 trở lên trên máy tính.');
-  setEngineStatus('Đang tải bộ nhận diện ngôn ngữ…');
-  autoState.detector=await LanguageDetector.create({monitor(m){m.addEventListener('downloadprogress',e=>setEngineStatus('Tải nhận diện ngôn ngữ '+Math.round(e.loaded*100)+'%…'));}});
-  return autoState.detector;
-}
-async function getTranslator(source,target){
-  const key=source+'>'+target;
-  if(autoState.translators.has(key))return autoState.translators.get(key);
-  if(!('Translator' in self))throw new Error('Trình duyệt không hỗ trợ AI dịch tích hợp. Hãy dùng Google Chrome 138 trở lên trên máy tính.');
-  const availability=await Translator.availability({sourceLanguage:source,targetLanguage:target});
-  if(availability==='unavailable')throw new Error('Thiết bị hoặc cặp ngôn ngữ này hiện không được AI tích hợp của Chrome hỗ trợ. Không có dịch vụ trả phí nào được gọi thay thế.');
-  setEngineStatus('Đang chuẩn bị mô hình dịch trên thiết bị…');
-  const translator=await Translator.create({sourceLanguage:source,targetLanguage:target,monitor(m){m.addEventListener('downloadprogress',e=>setEngineStatus('Tải mô hình dịch '+Math.round(e.loaded*100)+'%…'));}});
-  autoState.translators.set(key,translator);
-  return translator;
-}
-async function detectDirection(text){
-  const detector=await ensureDetector();
-  const ranked=await detector.detect(text);
-  if(!ranked?.length)throw new Error('Không nhận diện được ngôn ngữ. Hãy nói hoặc nhập một câu dài và rõ hơn.');
-  const best=ranked[0],detected=normalizeLang(best.detectedLanguage),target=normalizeLang(selectedTarget());
-  if((best.confidence ?? 0)<0.40)throw new Error('Độ tin cậy nhận diện ngôn ngữ còn thấp. Hãy nhập câu dài hơn hoặc kiểm tra ngôn ngữ bệnh nhân đã chọn.');
-  if(detected==='vi')return {source:'vi',target:selectedTarget(),side:'staff',langName:'Tiếng Việt',confidence:best.confidence};
-  if(detected===target)return {source:selectedTarget(),target:'vi',side:'patient',langName:languageMap[$rt('patient-language').value].name,confidence:best.confidence};
-  throw new Error('Đã nhận diện nội dung là '+best.detectedLanguage+', nhưng ngôn ngữ bệnh nhân đang chọn là '+languageMap[$rt('patient-language').value].name+'. Hãy chọn đúng ngôn ngữ bệnh nhân ở phía trên.');
-}
-async function translateAuto(text, direction){
-  const translator=await getTranslator(direction.source,direction.target);
-  setEngineStatus('AI dịch đang xử lý trên thiết bị…');
-  const translated=await translator.translate(text);
-  if(!String(translated||'').trim())throw new Error('AI dịch không trả về nội dung.');
-  return translated;
-}
-function addAutoTurn(original,translated,direction,sourceLabel='Văn bản'){
-  const feed=$rt('auto-feed');
-  if(feed.querySelector('.auto-empty'))feed.replaceChildren();
-  const card=document.createElement('article');card.className='auto-turn '+(direction.side==='staff'?'staff':'patient');
-  const head=document.createElement('div');head.className='auto-turn-head';
-  const who=document.createElement('span');who.className='auto-turn-tag';who.textContent=direction.side==='staff'?'NHÂN VIÊN → BỆNH NHÂN':'BỆNH NHÂN → NHÂN VIÊN';
-  const meta=document.createElement('span');meta.textContent=direction.langName+' · '+sourceLabel+' · '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-  head.append(who,meta);
-  const src=document.createElement('div');src.className='auto-original';src.textContent=original;
-  const dest=document.createElement('div');dest.className='auto-translation';dest.textContent=translated;
-  const actions=document.createElement('div');actions.className='auto-turn-actions';
-  const speak=document.createElement('button');speak.type='button';speak.textContent='🔊 Đọc bản dịch';speak.addEventListener('click',()=>speakAuto(translated,direction.target));
-  const copy=document.createElement('button');copy.type='button';copy.textContent='Sao chép';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(translated);setListenStatus('Đã sao chép bản dịch.','good');}catch(e){setListenStatus('Không thể sao chép tự động trên trình duyệt này.','error');}});
-  actions.append(speak,copy);card.append(head,src,dest,actions);feed.prepend(card);autoState.turnCount++;
-}
-function speakAuto(text,lang){
-  if(!('speechSynthesis' in window)){setListenStatus('Thiết bị không hỗ trợ đọc văn bản.','error');return;}
-  speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang=lang==='vi'?'vi-VN':(languageMap[$rt('patient-language').value]?.speech||lang);
-  utterance.rate=0.92;autoState.ttsActive=true;utterance.onend=()=>{autoState.ttsActive=false;};utterance.onerror=()=>{autoState.ttsActive=false;};speechSynthesis.speak(utterance);
-}
-async function processAutoText(text,sourceLabel='Văn bản'){
-  const clean=String(text||'').trim();if(!clean){setListenStatus('Bạn chưa nhập nội dung.','error');return;}
-  $rt('auto-send').disabled=true;
-  try{
-    setListenStatus('Đang nhận diện ngôn ngữ…');
-    const direction=await detectDirection(clean);
-    setListenStatus('Đã nhận diện '+direction.langName+'. Đang dịch đúng chiều…');
-    const translated=await translateAuto(clean,direction);
-    addAutoTurn(clean,translated,direction,sourceLabel);
-    setListenStatus('Đã dịch xong. Vui lòng kiểm tra nghĩa trước khi sử dụng.','good');
-    setEngineStatus('AI dịch trên thiết bị sẵn sàng','ready');
-    if(sourceLabel==='Giọng nói')speakAuto(translated,direction.target);
-  }catch(error){setListenStatus(error.message||'Không thể hoàn tất dịch.','error');setEngineStatus('AI chưa sẵn sàng', 'error');}
-  finally{$rt('auto-send').disabled=false;}
-}
-function resampleTo16k(input, inputRate){
-  if(inputRate===16000)return input;
-  const ratio=inputRate/16000,newLength=Math.round(input.length/ratio),output=new Float32Array(newLength);
-  for(let i=0;i<newLength;i++){
-    const pos=i*ratio,left=Math.floor(pos),right=Math.min(left+1,input.length-1),fraction=pos-left;
-    output[i]=input[left]*(1-fraction)+input[right]*fraction;
-  }
-  return output;
-}
-async function ensureTranscriber(){
-  if(autoState.transcriber)return autoState.transcriber;
-  setListenStatus('Đang tải mô hình nhận dạng giọng nói Whisper Tiny (lần đầu có thể cần tải mô hình)…');
-  setEngineStatus('Đang tải mô hình nhận dạng giọng nói…');
-  const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
-  autoState.transcriber=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{
-    progress_callback:(info)=>{
-      if(info?.status==='progress'&&Number.isFinite(info.progress))setListenStatus('Đang tải mô hình nhận dạng '+Math.round(info.progress)+'%…');
-      else if(info?.status==='initiate')setListenStatus('Đang tải '+(info.file||'mô hình nhận dạng')+'…');
-    }
-  });
-  setListenStatus('Mô hình nhận dạng đã sẵn sàng trên thiết bị.','good');
-  return autoState.transcriber;
-}
-async function transcribeBlob(blob){
-  if(!blob||blob.size<5000)return;
-  try{
-    setListenStatus('Đang nhận dạng câu nói trên thiết bị…');
-    const transcriber=await ensureTranscriber();
-    const buffer=await blob.arrayBuffer();
-    const decodeContext=autoState.audioContext||new AudioContext();
-    const audio=await decodeContext.decodeAudioData(buffer);
-    const mono=audio.getChannelData(0);
-    const audio16=resampleTo16k(mono,audio.sampleRate);
-    if(audio16.length<6000)return;
-    const result=await transcriber(audio16,{chunk_length_s:20,stride_length_s:3});
-    const recognized=String(result?.text||'').replace(/^\s+|\s+$/g,'');
-    if(recognized.length<2){setListenStatus('Không nghe rõ câu nói. Hãy nói lại gần micro hơn.');return;}
-    $rt('auto-input').value=recognized;
-    await processAutoText(recognized,'Giọng nói');
-  }catch(error){setListenStatus('Không nhận dạng được đoạn âm thanh: '+(error.message||String(error)),'error');}
-}
-function queueBlob(blob){
-  autoState.pending=autoState.pending.then(()=>transcribeBlob(blob)).catch(e=>setListenStatus(e.message||'Lỗi xử lý âm thanh.','error'));
-}
-function monitorMicrophone(){
-  if(!autoState.active||!autoState.analyser)return;
-  const analyser=autoState.analyser,buffer=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(buffer);
-  let sum=0;for(let i=0;i<buffer.length;i++)sum+=buffer[i]*buffer[i];
-  const rms=Math.sqrt(sum/buffer.length),now=performance.now();
-  if(autoState.ttsActive){autoState.speechActive=false;autoState.speechChunks=[];autoState.preRoll=[];autoState.raf=requestAnimationFrame(monitorMicrophone);return;}
-  if(rms>0.018){
-    autoState.lastVoiceAt=now;
-    if(!autoState.speechActive){autoState.speechActive=true;autoState.speechChunks=autoState.preRoll.slice();autoState.segmentStart=now;}
-  }
-  if(autoState.speechActive&&((now-autoState.lastVoiceAt)>1250||(now-autoState.segmentStart)>18000)){
-    const chunks=autoState.speechChunks.slice();autoState.speechChunks=[];autoState.speechActive=false;
-    const blob=new Blob(chunks,{type:autoState.recorder?.mimeType||'audio/webm'});
-    queueBlob(blob);
-  }
-  autoState.raf=requestAnimationFrame(monitorMicrophone);
-}
-async function startAutoListening(){
-  if(autoState.active)return;
-  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){setListenStatus('Trình duyệt không hỗ trợ ghi âm từ microphone. Hãy dùng Chrome bản mới.','error');return;}
-  $rt('auto-start').disabled=true;
-  try{
-    await ensureDetector();
-    await ensureTranscriber();
-    autoState.mediaStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-    autoState.audioContext=new AudioContext();
-    const source=autoState.audioContext.createMediaStreamSource(autoState.mediaStream);
-    autoState.analyser=autoState.audioContext.createAnalyser();autoState.analyser.fftSize=2048;source.connect(autoState.analyser);
-    const mimeTypes=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
-    const mimeType=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));
-    autoState.recorder=new MediaRecorder(autoState.mediaStream,mimeType?{mimeType}:undefined);
-    autoState.recorder.ondataavailable=(event)=>{
-      if(!event.data||!event.data.size)return;
-      if(autoState.speechActive)autoState.speechChunks.push(event.data);
-      else{autoState.preRoll.push(event.data);if(autoState.preRoll.length>3)autoState.preRoll.shift();}
-    };
-    autoState.recorder.start(350);autoState.active=true;autoState.speechActive=false;autoState.speechChunks=[];autoState.preRoll=[];
-    $rt('auto-start').classList.add('live');$rt('auto-start').textContent='● Đang nghe hai ngôn ngữ';$rt('auto-stop').disabled=false;
-    setListenStatus('Đang nghe. Tiếng Việt sẽ dịch sang ngôn ngữ bệnh nhân; ngôn ngữ bệnh nhân sẽ dịch về tiếng Việt.','good');
-    setEngineStatus('Whisper nhận dạng đa ngôn ngữ · đang nghe','ready');
-    monitorMicrophone();
-  }catch(error){
-    stopAutoListening();setListenStatus('Không thể bắt đầu nghe: '+(error.message||String(error)),'error');setEngineStatus('Không khởi động được','error');
-  }finally{$rt('auto-start').disabled=false;}
-}
-function stopAutoListening(){
-  autoState.active=false;if(autoState.raf)cancelAnimationFrame(autoState.raf);autoState.raf=0;
-  if(autoState.speechActive){const blob=new Blob(autoState.speechChunks,{type:autoState.recorder?.mimeType||'audio/webm'});if(blob.size>5000)queueBlob(blob);}
-  autoState.speechActive=false;autoState.speechChunks=[];autoState.preRoll=[];
-  if(autoState.recorder&&autoState.recorder.state!=='inactive'){try{autoState.recorder.stop();}catch(e){}}
-  if(autoState.mediaStream){autoState.mediaStream.getTracks().forEach(t=>t.stop());autoState.mediaStream=null;}
-  if(autoState.audioContext){autoState.audioContext.close().catch(()=>{});autoState.audioContext=null;}
-  autoState.analyser=null;autoState.recorder=null;
-  $rt('auto-start').classList.remove('live');$rt('auto-start').textContent='🎙 Bắt đầu hội thoại tự động';$rt('auto-stop').disabled=true;
-  setListenStatus('Đã dừng nghe. Các lượt đã nhận dạng sẽ tiếp tục được xử lý.');
-}
-$rt('auto-start').addEventListener('click',startAutoListening);
-$rt('auto-stop').addEventListener('click',stopAutoListening);
-$rt('auto-send').addEventListener('click',()=>processAutoText($rt('auto-input').value,'Văn bản'));
-$rt('auto-input').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')processAutoText($rt('auto-input').value,'Văn bản');});
-$rt('auto-clear').addEventListener('click',()=>{$rt('auto-input').value='';$rt('auto-input').focus();});
-$rt('auto-clear-feed').addEventListener('click',()=>{$rt('auto-feed').innerHTML='<div class="auto-empty">Các lượt trao đổi sẽ xuất hiện tại đây. Nội dung chỉ giữ trong phiên mở hiện tại.</div>';autoState.turnCount=0;});
-$rt('patient-language').addEventListener('change',updateAutoLanguageLabel);
-$rt('phrase-list').addEventListener('click',event=>{
-  const btn=event.target.closest('button[data-phrase-id]');if(!btn)return;
-  const phrase=btn.querySelector('span')?.textContent||'';
-  if(phrase){$rt('auto-input').value=phrase;$rt('auto-input').focus();setListenStatus('Đã đưa câu mẫu vào ô hội thoại tự động. Nhấn “Tự nhận diện và dịch”.','good');}
-});
-window.addEventListener('beforeunload',stopAutoListening);
-updateAutoLanguageLabel();
-if(!languageApiAvailable()){
-  setEngineStatus('Cần Chrome 138+ trên máy tính','error');
-  $rt('auto-model-note').textContent='AI dịch trên thiết bị yêu cầu Google Chrome 138 trở lên trên máy tính. Safari hiện không hỗ trợ Translator / Language Detector API. Không có API Key hoặc dịch vụ trả phí được sử dụng.';
-}else{
-  setEngineStatus('AI tích hợp Chrome có thể sử dụng','ready');
-  $rt('auto-model-note').textContent='AI dịch và nhận diện ngôn ngữ được xử lý trên thiết bị bằng Chrome. Nhận dạng giọng nói dùng mô hình Whisper Tiny đa ngôn ngữ tải từ Hugging Face trong lần đầu; âm thanh được xử lý trong trình duyệt, không gửi lên máy chủ nhận dạng. Việc tải mô hình cần Internet và dung lượng lưu trữ.';
-}
-</script>
-
 </body>
 </html>
